@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import SelecteurQuantite from '../saisie/SelecteurQuantite';
 import Bouton from '../boutons/Bouton';
 
@@ -31,18 +32,18 @@ export default function CarteProduit({ etat, produit, connecte = false, onAjoute
 
   return (
     <div className="w-[296px] bg-blanc border border-bordure rounded-carte p-4 flex flex-col gap-3">
-      {/* Photo */}
-      <div
-        className="h-[180px] rounded-controle bg-creme-200"
-        style={produit.imageUrl ? { backgroundImage: `url(${produit.imageUrl})`, backgroundSize: 'cover' } : {}}
-        aria-hidden="true"
-      />
-
-      {/* Nom + ref */}
-      <div className="flex flex-col gap-1">
-        <span className="text-[18px] font-medium text-encre">{produit.nom}</span>
-        <span className="text-petit text-encre-secondaire">Réf. {produit.reference} · Lot de {produit.tailleLot}</span>
-      </div>
+      {/* Photo + Nom (liens vers la fiche) */}
+      <Link href={`/produit/${produit.id}`} className="flex flex-col gap-3 group">
+        <div
+          className="h-[180px] rounded-controle bg-creme-200"
+          style={produit.imageUrl ? { backgroundImage: `url(${produit.imageUrl})`, backgroundSize: 'cover' } : {}}
+          aria-hidden="true"
+        />
+        <div className="flex flex-col gap-1">
+          <span className="text-[18px] font-medium text-encre group-hover:underline">{produit.nom}</span>
+          <span className="text-petit text-encre-secondaire">Réf. {produit.reference} · Lot de {produit.tailleLot}</span>
+        </div>
+      </Link>
 
       {/* Prix */}
       <div className="flex flex-col gap-0.5">

@@ -1,16 +1,23 @@
+'use client';
+
 import Link from 'next/link';
+import { useStock } from '@/lib/stock';
 
 interface Props {
-  stock: 'ok' | 'limite';
+  produitId: string;
   nom: string;
   prixLot: number;
   prixUnitaire: number;
-  stockDisponible?: number;
   href: string;
   imageUrl?: string;
 }
 
-export default function CarteProduitCompacte({ stock, nom, prixLot, prixUnitaire, stockDisponible, href, imageUrl }: Props) {
+export default function CarteProduitCompacte({ produitId, nom, prixLot, prixUnitaire, href, imageUrl }: Props) {
+  const { stockDe } = useStock();
+  const stock = stockDe(produitId);
+  const rupture = stock === 0;
+  const limite = stock > 0 && stock <= 10;
+
   function fmt2(n: number) {
     return n.toFixed(2).replace('.', ',');
   }
@@ -28,8 +35,10 @@ export default function CarteProduitCompacte({ stock, nom, prixLot, prixUnitaire
         <span className="text-petit text-encre-secondaire">{fmt2(prixUnitaire)} € HT / u.</span>
       </div>
       <span className="text-petit">
-        {stock === 'limite' ? (
-          <span className="text-alerte">● Stock limité · {stockDisponible} lots</span>
+        {rupture ? (
+          <span className="text-erreur">● Rupture de stock</span>
+        ) : limite ? (
+          <span className="text-alerte">● Stock limité · {stock} lots</span>
         ) : (
           <span className="text-succes">● En stock</span>
         )}

@@ -4,6 +4,8 @@ import "./globals.css";
 import { SessionProvider } from "@/lib/session";
 import { ModaleConnexionProvider } from "@/lib/modaleConnexion";
 import { PanierProvider } from "@/lib/panier";
+import { StockProvider } from "@/lib/stock";
+import { CommandesProvider } from "@/lib/commandes";
 import NavbarConnectee from "@/components/navigation/NavbarConnectee";
 import Footer from "@/components/navigation/Footer";
 import FabContactConnecte from "@/components/contact/FabContactConnecte";
@@ -29,7 +31,9 @@ export default function RootLayout({
     <html lang="fr" className={dmSans.variable}>
       <body className="bg-bordure">
         <SessionProvider>
+          <StockProvider>
           <PanierProvider>
+          <CommandesProvider>
           <ModaleConnexionProvider>
             <header className="mt-[52px] flex justify-center">
               <NavbarConnectee />
@@ -44,7 +48,9 @@ export default function RootLayout({
             <FabContactConnecte />
             <ModaleConnexion />
           </ModaleConnexionProvider>
+          </CommandesProvider>
           </PanierProvider>
+          </StockProvider>
         </SessionProvider>
       </body>
     </html>

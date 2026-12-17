@@ -1,10 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { produits, getPrixUnitaire, isStockLimite } from '@/data/produits';
+import { produits, getPrixUnitaire } from '@/data/produits';
 import { derniereCommande } from '@/data/commandes';
 import { usePanier } from '@/lib/panier';
+import { useStock } from '@/lib/stock';
 import CarteProduitCompacte from '@/components/cartes/CarteProduitCompacte';
 import SelecteurQuantite from '@/components/saisie/SelecteurQuantite';
 import Message from '@/components/feedback/Message';
@@ -13,23 +14,28 @@ import { montant } from '@/lib/format';
 
 const produitsDejaCommandesIds = ['verre-a-pied-lyon', 'serviette-ouate', 'gobelet-bistrot', 'film-etirable'];
 
-function initialiserLignes() {
-  return derniereCommande.lignes.map(l => {
-    const produit = produits.find(p => p.id === l.produitId)!;
-    const quantitePlafonee = Math.min(l.quantite, produit.stock);
-    return {
-      produitId: l.produitId,
-      quantiteDemandee: l.quantite,
-      quantite: quantitePlafonee,
-      produit,
-    };
-  });
-}
+type Ligne = { produitId: string; quantiteDemandee: number; quantite: number; produit: (typeof produits)[0] };
 
 export default function SectionEspace() {
   const { ajouter, vider } = usePanier();
-  const [lignes, setLignes] = useState(initialiserLignes);
+  const { pret, stockDe } = useStock();
+  const [lignes, setLignes] = useState<Ligne[]>([]);
   const [ajoute, setAjoute] = useState(false);
+  const initialisee = useRef(false);
+
+  useEffect(() => {
+    if (!pret || initialisee.current) return;
+    initialisee.current = true;
+    setLignes(derniereCommande.lignes.map(l => {
+      const produit = produits.find(p => p.id === l.produitId)!;
+      return {
+        produitId: l.produitId,
+        quantiteDemandee: l.quantite,
+        quantite: Math.min(l.quantite, stockDe(l.produitId)),
+        produit,
+      };
+    }));
+  }, [pret, stockDe]);
 
   const produitsCompacts = produitsDejaCommandesIds.map(id => produits.find(p => p.id === id)!);
 
@@ -42,7 +48,7 @@ export default function SectionEspace() {
   }
 
   function handleAjouterAuPanier() {
-    const toutesValides = lignes.every(l => l.quantite >= 1 && l.quantite <= l.produit.stock);
+    const toutesValides = lignes.every(l => l.quantite >= 1 && l.quantite <= stockDe(l.produitId));
     if (!toutesValides) return;
     vider();
     lignes.forEach(l => ajouter(l.produitId, l.quantite, l.quantiteDemandee !== l.quantite ? l.quantiteDemandee : undefined));
@@ -62,11 +68,10 @@ export default function SectionEspace() {
           {produitsCompacts.map(p => (
             <CarteProduitCompacte
               key={p.id}
-              stock={isStockLimite(p) ? 'limite' : 'ok'}
+              produitId={p.id}
               nom={p.nom}
               prixLot={p.prixLot}
               prixUnitaire={getPrixUnitaire(p)}
-              stockDisponible={p.stock}
               href={`/produit/${p.id}`}
               imageUrl={p.image}
             />
@@ -97,9 +102,9 @@ export default function SectionEspace() {
               <div className="flex-1">
                 <SelecteurQuantite
                   valeur={l.quantite}
-                  max={l.produit.stock}
+                  max={stockDe(l.produitId)}
                   tailleLot={l.produit.tailleLot}
-                  etat={l.quantite >= l.produit.stock ? 'max' : 'defaut'}
+                  etat={l.quantite >= stockDe(l.produitId) ? 'max' : 'defaut'}
                   onChange={q => handleQuantiteChange(l.produitId, q)}
                 />
               </div>

@@ -3,7 +3,7 @@ import GardeConnexion from '@/components/compte/GardeConnexion';
 import FilAriane from '@/components/navigation/FilAriane';
 import CarteProduitCompacte from '@/components/cartes/CarteProduitCompacte';
 import Bouton from '@/components/boutons/Bouton';
-import { produits, getPrixUnitaire, isStockLimite } from '@/data/produits';
+import { produits, getPrixUnitaire } from '@/data/produits';
 
 export const metadata: Metadata = {
   title: 'Mon catalogue · Comptoir Pro',
@@ -49,11 +49,10 @@ export default function PageMonCatalogue() {
             {essentiels.map(p => (
               <CarteProduitCompacte
                 key={p.id}
-                stock={isStockLimite(p) ? 'limite' : 'ok'}
+                produitId={p.id}
                 nom={p.nom}
                 prixLot={p.prixLot}
                 prixUnitaire={getPrixUnitaire(p)}
-                stockDisponible={p.stock}
                 href={`/produit/${p.id}`}
                 imageUrl={p.image}
               />

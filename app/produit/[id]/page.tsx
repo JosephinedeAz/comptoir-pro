@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { produits } from '@/data/produits';
 import FilAriane from '@/components/navigation/FilAriane';
+import StockProduit from './StockProduit';
 
 export function generateStaticParams() {
   return produits.map(p => ({ id: p.id }));
@@ -30,8 +31,10 @@ export default async function PageProduit({ params }: Props) {
         { libelle: produit.categorie.charAt(0).toUpperCase() + produit.categorie.slice(1), href: `/catalogue/${produit.categorie}` },
         { libelle: produit.nom },
       ]} />
-      <div className="bg-blanc rounded-bloc p-10">
-        {/* sections à venir */}
+      <div className="bg-blanc rounded-bloc p-10 flex flex-col gap-4">
+        <h1 className="text-titre-01 font-semibold text-encre">{produit.nom}</h1>
+        <p className="text-petit text-encre-secondaire">Réf. {produit.ref} · Lot de {produit.tailleLot}</p>
+        <StockProduit produitId={produit.id} />
       </div>
     </div>
   );

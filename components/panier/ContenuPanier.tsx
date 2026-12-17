@@ -5,6 +5,7 @@ import { usePanier } from '@/lib/panier';
 import { useSession } from '@/lib/session';
 import { useModaleConnexion } from '@/lib/modaleConnexion';
 import { getProduitById } from '@/data/produits';
+import { useStock } from '@/lib/stock';
 import EtapesCommande from '@/components/commande/EtapesCommande';
 import LignePanier from '@/components/commande/LignePanier';
 import TotalCommande from '@/components/commande/TotalCommande';
@@ -14,6 +15,7 @@ export default function ContenuPanier() {
   const { lignes, modifier, retirer } = usePanier();
   const { connecte } = useSession();
   const { ouvrir } = useModaleConnexion();
+  const { stockDe } = useStock();
   const router = useRouter();
 
   type LigneEnrichie = {
@@ -25,7 +27,7 @@ export default function ContenuPanier() {
   const lignesAvecProduit: LigneEnrichie[] = lignes.flatMap(l => {
     const p = getProduitById(l.produitId);
     if (!p) return [];
-    return [{ id: l.produitId, nom: p.nom, reference: p.ref, tailleLot: p.tailleLot, prixUnitaireLot: p.prixLot, quantite: l.quantite, stock: p.stock, imageUrl: p.image, quantiteDemandee: l.quantiteDemandee }];
+    return [{ id: l.produitId, nom: p.nom, reference: p.ref, tailleLot: p.tailleLot, prixUnitaireLot: p.prixLot, quantite: l.quantite, stock: stockDe(l.produitId), imageUrl: p.image, quantiteDemandee: l.quantiteDemandee }];
   });
 
   const nbProduits = lignes.length;

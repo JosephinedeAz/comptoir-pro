@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import SelecteurQuantite from '../saisie/SelecteurQuantite';
 import Bouton from '../boutons/Bouton';
+import { useStock } from '@/lib/stock';
 
 export interface DonneesProduit {
   id: string;
@@ -24,6 +25,8 @@ interface Props {
 }
 
 export default function CarteProduit({ etat, produit, connecte = false, onAjouter }: Props) {
+  const { stockDe } = useStock();
+  const stockActuel = stockDe(produit.id);
   const [quantite, setQuantite] = useState(1);
 
   function fmt2(n: number) {
@@ -60,10 +63,10 @@ export default function CarteProduit({ etat, produit, connecte = false, onAjoute
 
       {/* Stock */}
       <span className="text-petit">
-        {etat === 'rupture' ? (
+        {etat === 'rupture' || stockActuel === 0 ? (
           <span className="text-erreur">● Rupture de stock · réassort sous 10 jours</span>
         ) : (
-          <span className="text-succes">● En stock · {produit.stock} lots</span>
+          <span className="text-succes">● En stock · {stockActuel} lots</span>
         )}
       </span>
 
@@ -71,9 +74,9 @@ export default function CarteProduit({ etat, produit, connecte = false, onAjoute
       <div className="flex flex-col gap-[10px]">
         <SelecteurQuantite
           valeur={quantite}
-          max={produit.stock}
+          max={stockActuel}
           tailleLot={produit.tailleLot}
-          etat={etat === 'rupture' ? 'desactive' : etat === 'defaut' && produit.stock === 0 ? 'desactive' : 'defaut'}
+          etat={etat === 'rupture' || stockActuel === 0 ? 'desactive' : 'defaut'}
           onChange={setQuantite}
         />
         {etat === 'ajoute' ? (

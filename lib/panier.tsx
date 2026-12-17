@@ -3,6 +3,7 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { validerQuantite } from './quantite';
 import { getProduitById } from '@/data/produits';
+import { useStock } from './stock';
 
 export interface LignePanier {
   produitId: string;
@@ -53,6 +54,7 @@ function calculerTotal(lignes: LignePanier[]): number {
 }
 
 export function PanierProvider({ children }: { children: React.ReactNode }) {
+  const { stockDe } = useStock();
   const [lignes, setLignes] = useState<LignePanier[]>([]);
 
   useEffect(() => {
@@ -67,7 +69,7 @@ export function PanierProvider({ children }: { children: React.ReactNode }) {
   const ajouter = useCallback((produitId: string, quantite: number, quantiteDemandee?: number) => {
     const produit = getProduitById(produitId);
     if (!produit) return;
-    const resultat = validerQuantite(String(quantite), produit.stock);
+    const resultat = validerQuantite(String(quantite), stockDe(produitId));
     if (!resultat.ok) return;
     setLignes(prev => {
       const existante = prev.find(l => l.produitId === produitId);
@@ -77,19 +79,19 @@ export function PanierProvider({ children }: { children: React.ReactNode }) {
       sauvegarder(nouvelles);
       return nouvelles;
     });
-  }, []);
+  }, [stockDe]);
 
   const modifier = useCallback((produitId: string, quantite: number) => {
     const produit = getProduitById(produitId);
     if (!produit) return;
-    const resultat = validerQuantite(String(quantite), produit.stock);
+    const resultat = validerQuantite(String(quantite), stockDe(produitId));
     if (!resultat.ok) return;
     setLignes(prev => {
       const nouvelles = prev.map(l => l.produitId === produitId ? { ...l, quantite: resultat.valeur } : l);
       sauvegarder(nouvelles);
       return nouvelles;
     });
-  }, []);
+  }, [stockDe]);
 
   const retirer = useCallback((produitId: string) => {
     setLignes(prev => {

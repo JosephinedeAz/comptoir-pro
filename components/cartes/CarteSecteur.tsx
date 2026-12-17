@@ -13,7 +13,7 @@ export default function CarteSecteur({ titre, description, href, imageUrl }: Pro
     <Link
       href={href}
       className="cs-card group relative flex flex-col w-full rounded-carte overflow-hidden"
-      style={{ minHeight: 326 }}
+      style={{ minHeight: 326, containerType: 'size' }}
     >
       {/* Photo de fond */}
       <div
@@ -22,22 +22,22 @@ export default function CarteSecteur({ titre, description, href, imageUrl }: Pro
         aria-hidden="true"
       />
 
-      {/* Voile repos */}
+      {/* Voile repos (haut → bas) */}
       <div
         className="cs-voile-repos absolute inset-0"
         style={{ background: 'linear-gradient(to bottom, rgba(24,16,41,0.6) 0%, rgba(24,16,41,0.1) 50%, rgba(24,16,41,0) 100%)' }}
         aria-hidden="true"
       />
 
-      {/* Voile survol */}
+      {/* Voile survol (bas → haut) */}
       <div
         className="cs-voile-survol absolute inset-0"
         style={{ background: 'linear-gradient(to top, rgba(24,16,41,0.9) 0%, rgba(24,16,41,0.45) 50%, rgba(24,16,41,0.1) 100%)' }}
         aria-hidden="true"
       />
 
-      {/* Contenu ancré en bas */}
-      <div className="cs-contenu absolute inset-x-0 bottom-0 flex flex-col gap-3 p-6">
+      {/* Contenu — en haut au repos, descend au survol */}
+      <div className="cs-contenu relative flex flex-col gap-3 p-6">
         <h3 className="text-titre-02 font-semibold text-blanc">{titre}</h3>
 
         {description && (
@@ -74,11 +74,11 @@ export default function CarteSecteur({ titre, description, href, imageUrl }: Pro
         }
 
         .cs-contenu {
-          transform: translateY(calc(-100% + 72px));
+          transform: translateY(0);
           transition: transform var(--cs-dur) var(--cs-ease);
         }
         .cs-card:hover .cs-contenu {
-          transform: translateY(0);
+          transform: translateY(calc(100cqh - 48px - 100%));
         }
 
         .cs-secondaire {

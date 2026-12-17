@@ -33,13 +33,11 @@ export default function RootLayout({
               <NavbarConnectee />
             </header>
 
-            <main className="w-[1312px] mx-auto mt-[78px] flex flex-col gap-8">
+            <main className="w-[1312px] mx-auto flex flex-col gap-8">
               {children}
             </main>
 
-            <div className="mt-16">
-              <Footer />
-            </div>
+            <Footer />
 
             <FabContactConnecte />
             <ModaleConnexion />

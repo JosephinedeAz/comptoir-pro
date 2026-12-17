@@ -61,7 +61,7 @@ const univers = [
 
 export default function PageAccueil() {
   return (
-    <>
+    <div className="mt-[78px] mb-16 flex flex-col gap-8">
       {/* Hero */}
       <section className="bg-creme-100 border border-bordure rounded-bloc p-6">
         <div className="flex gap-4" style={{ height: 668 }}>
@@ -175,6 +175,6 @@ export default function PageAccueil() {
           ))}
         </div>
       </section>
-    </>
+    </div>
   );
 }

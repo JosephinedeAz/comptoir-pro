@@ -8,17 +8,19 @@ import { useModaleConnexion } from '@/lib/modaleConnexion';
 interface Props { children: React.ReactNode }
 
 export default function GardeConnexion({ children }: Props) {
-  const { connecte } = useSession();
+  const { connecte, pret } = useSession();
   const { ouvrir } = useModaleConnexion();
   const router = useRouter();
 
   useEffect(() => {
-    if (!connecte) {
+    if (pret && !connecte) {
       router.replace('/');
       ouvrir();
     }
-  }, [connecte, router, ouvrir]);
+  }, [pret, connecte, router, ouvrir]);
 
+  // Attend la lecture de sessionStorage avant de décider
+  if (!pret) return null;
   if (!connecte) return null;
   return <>{children}</>;
 }

@@ -18,7 +18,7 @@ const styles: Record<Variante, string> = {
   cta: 'bg-terracotta-700 text-blanc border-terracotta-700 hover:bg-blanc hover:text-terracotta-700',
   '01': 'bg-encre text-blanc border-encre hover:bg-creme-200 hover:text-encre',
   '02': 'bg-vert-500 text-blanc border-vert-500 hover:bg-vert-100 hover:text-vert-700 hover:border-vert-700',
-  '03': 'px-0 py-1 text-encre hover:text-vert-500 hover:underline aria-[current]:text-encre aria-[current]:underline',
+  '03': 'px-0 py-1 text-encre hover:underline aria-[current]:underline transition-all duration-150',
 };
 
 const baseBlock =

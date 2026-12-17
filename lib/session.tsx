@@ -16,8 +16,12 @@ const CLIENT_DEMO: ClientDemo = {
   commerciale: 'Claire Martin',
 };
 
+const CLE_SESSION = 'cp_connecte';
+const ANCIENNES_CLES = ['cp_connecte', 'cp_panier', 'cp_stock', 'cp_commandes'];
+
 interface SessionContextType {
   connecte: boolean;
+  pret: boolean;
   client: ClientDemo | null;
   connecter: () => void;
   deconnecter: () => void;
@@ -25,6 +29,7 @@ interface SessionContextType {
 
 const SessionContext = createContext<SessionContextType>({
   connecte: false,
+  pret: false,
   client: null,
   connecter: () => {},
   deconnecter: () => {},
@@ -32,25 +37,34 @@ const SessionContext = createContext<SessionContextType>({
 
 export function SessionProvider({ children }: { children: React.ReactNode }) {
   const [connecte, setConnecte] = useState(false);
+  const [pret, setPret] = useState(false);
 
   useEffect(() => {
+    // Nettoie les anciennes clés localStorage laissées par les versions précédentes
     try {
-      setConnecte(localStorage.getItem('cp_connecte') === '1');
+      ANCIENNES_CLES.forEach(cle => localStorage.removeItem(cle));
     } catch {}
+
+    // Lit l'état depuis sessionStorage (onglet courant seulement)
+    try {
+      setConnecte(sessionStorage.getItem(CLE_SESSION) === '1');
+    } catch {}
+
+    setPret(true);
   }, []);
 
   const connecter = useCallback(() => {
     setConnecte(true);
-    try { localStorage.setItem('cp_connecte', '1'); } catch {}
+    try { sessionStorage.setItem(CLE_SESSION, '1'); } catch {}
   }, []);
 
   const deconnecter = useCallback(() => {
     setConnecte(false);
-    try { localStorage.removeItem('cp_connecte'); } catch {}
+    try { sessionStorage.removeItem(CLE_SESSION); } catch {}
   }, []);
 
   return (
-    <SessionContext.Provider value={{ connecte, client: connecte ? CLIENT_DEMO : null, connecter, deconnecter }}>
+    <SessionContext.Provider value={{ connecte, pret, client: connecte ? CLIENT_DEMO : null, connecter, deconnecter }}>
       {children}
     </SessionContext.Provider>
   );

@@ -3,6 +3,7 @@ import { DM_Sans } from "next/font/google";
 import "./globals.css";
 import { SessionProvider } from "@/lib/session";
 import { ModaleConnexionProvider } from "@/lib/modaleConnexion";
+import { PanierProvider } from "@/lib/panier";
 import NavbarConnectee from "@/components/navigation/NavbarConnectee";
 import Footer from "@/components/navigation/Footer";
 import FabContactConnecte from "@/components/contact/FabContactConnecte";
@@ -28,6 +29,7 @@ export default function RootLayout({
     <html lang="fr" className={dmSans.variable}>
       <body className="bg-bordure">
         <SessionProvider>
+          <PanierProvider>
           <ModaleConnexionProvider>
             <header className="mt-[52px] flex justify-center">
               <NavbarConnectee />
@@ -42,6 +44,7 @@ export default function RootLayout({
             <FabContactConnecte />
             <ModaleConnexion />
           </ModaleConnexionProvider>
+          </PanierProvider>
         </SessionProvider>
       </body>
     </html>

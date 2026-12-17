@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import ChampRecherche from '../saisie/ChampRecherche';
 import Bouton from '../boutons/Bouton';
 import BoutonPanier from './BoutonPanier';
@@ -68,6 +69,7 @@ function MenuServices() {
 
 export default function Navbar({ profil, nbArticles = 0, etablissement = 'Le Bistrot des Halles', onSeConnecter }: Props) {
   const [menuOuvert, setMenuOuvert] = useState<MenuOuvert>(null);
+  const pathname = usePathname();
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -98,6 +100,7 @@ export default function Navbar({ profil, nbArticles = 0, etablissement = 'Le Bis
     : [
         { id: 'secteurs' as const, label: 'Secteurs' },
         { id: 'categories' as const, label: 'Catégories' },
+        { id: null as unknown as MenuOuvert, label: 'Mon catalogue', href: '/mon-catalogue' },
         { id: null as unknown as MenuOuvert, label: 'Commander à nouveau', href: '/espace' },
       ];
 
@@ -118,12 +121,14 @@ export default function Navbar({ profil, nbArticles = 0, etablissement = 'Le Bis
           </Link>
 
           {/* Entrées */}
-          <div className="flex items-center gap-8">
+          <div className={['flex items-center', profil === 'client' ? 'gap-4' : 'gap-8'].join(' ')}>
             {entrees.map(e => {
               if ('href' in e && e.href) {
+                const actif = pathname === e.href;
                 return (
                   <Link key={e.label} href={e.href}
-                    className="px-2 py-1 rounded-carte text-nav text-encre hover:underline transition-colors duration-200">
+                    aria-current={actif ? 'page' : undefined}
+                    className={['px-2 py-1 rounded-carte text-nav text-encre hover:underline transition-colors duration-200', actif ? 'underline' : ''].filter(Boolean).join(' ')}>
                     {e.label}
                   </Link>
                 );

@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { produits, getPrixUnitaire, isStockLimite } from '@/data/produits';
 import { derniereCommande } from '@/data/commandes';
@@ -29,8 +28,8 @@ function initialiserLignes() {
 
 export default function SectionEspace() {
   const { ajouter, vider } = usePanier();
-  const router = useRouter();
   const [lignes, setLignes] = useState(initialiserLignes);
+  const [ajoute, setAjoute] = useState(false);
 
   const produitsCompacts = produitsDejaCommandesIds.map(id => produits.find(p => p.id === id)!);
 
@@ -39,12 +38,15 @@ export default function SectionEspace() {
 
   function handleQuantiteChange(produitId: string, q: number) {
     setLignes(prev => prev.map(l => l.produitId === produitId ? { ...l, quantite: q } : l));
+    setAjoute(false);
   }
 
   function handleAjouterAuPanier() {
+    const toutesValides = lignes.every(l => l.quantite >= 1 && l.quantite <= l.produit.stock);
+    if (!toutesValides) return;
     vider();
     lignes.forEach(l => ajouter(l.produitId, l.quantite));
-    router.push('/panier');
+    setAjoute(true);
   }
 
   return (
@@ -71,8 +73,8 @@ export default function SectionEspace() {
           ))}
         </div>
 
-        <Bouton variante="02" href="/catalogue?deja-commandes=1">
-          Voir mon catalogue · 42 produits
+        <Bouton variante="02" href="/mon-catalogue">
+          Voir mon catalogue
         </Bouton>
       </div>
 
@@ -116,9 +118,19 @@ export default function SectionEspace() {
         </div>
 
         <div className="flex items-center gap-5">
-          <Bouton variante="02" onClick={handleAjouterAuPanier}>
-            Ajouter au panier · {montant(totalHT)} HT
-          </Bouton>
+          {ajoute ? (
+            <button
+              type="button"
+              className="inline-flex items-center justify-center gap-[10px] h-10 px-5 rounded-controle border border-[1.5px] text-bouton font-semibold bg-vert-100 text-vert-700 border-vert-700 transition-all duration-200"
+              disabled
+            >
+              ✓ Ajouté
+            </button>
+          ) : (
+            <Bouton variante="02" onClick={handleAjouterAuPanier}>
+              Ajouter au panier · {montant(totalHT)} HT
+            </Bouton>
+          )}
           <Bouton variante="03" href={`/espace/commandes/${derniereCommande.id}`}>
             Voir le détail
           </Bouton>

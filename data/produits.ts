@@ -9,6 +9,7 @@ export interface Produit {
   stock: number;
   image?: string;
   dejaCommande: boolean;
+  essentiel: boolean;
 }
 
 export const produits: Produit[] = [
@@ -23,6 +24,7 @@ export const produits: Produit[] = [
     stock: 120,
     image: '/images/articles/pdt=verre-a-pied-lyon.png',
     dejaCommande: true,
+    essentiel: true,
   },
   {
     id: 'serviette-ouate',
@@ -35,6 +37,7 @@ export const produits: Produit[] = [
     stock: 60,
     image: '/images/articles/pdt=serviette-papier.png',
     dejaCommande: true,
+    essentiel: true,
   },
   {
     id: 'gobelet-bistrot',
@@ -47,6 +50,7 @@ export const produits: Produit[] = [
     stock: 64,
     image: '/images/articles/pdt=verre-bistrot.png',
     dejaCommande: true,
+    essentiel: true,
   },
   {
     id: 'film-etirable',
@@ -59,6 +63,7 @@ export const produits: Produit[] = [
     stock: 3,
     image: '/images/articles/pdt=rouleau-film.png',
     dejaCommande: true,
+    essentiel: true,
   },
   {
     id: 'carafe-bistrot',
@@ -71,6 +76,7 @@ export const produits: Produit[] = [
     stock: 40,
     image: '/images/articles/pdt=carafe.png',
     dejaCommande: false,
+    essentiel: true,
   },
   {
     id: 'assiette-plate-bistro',
@@ -83,6 +89,7 @@ export const produits: Produit[] = [
     stock: 54,
     image: undefined,
     dejaCommande: false,
+    essentiel: true,
   },
   {
     id: 'bac-gastro-inox',
@@ -95,6 +102,7 @@ export const produits: Produit[] = [
     stock: 22,
     image: '/images/articles/pdt=bac-inox.png',
     dejaCommande: false,
+    essentiel: false,
   },
   {
     id: 'gant-nitrile-noir-m',
@@ -107,6 +115,7 @@ export const produits: Produit[] = [
     stock: 140,
     image: '/images/articles/pdt=gants.png',
     dejaCommande: false,
+    essentiel: true,
   },
   {
     id: 'flute-elegance',
@@ -119,6 +128,7 @@ export const produits: Produit[] = [
     stock: 0,
     image: '/images/articles/pdt=flute.png',
     dejaCommande: false,
+    essentiel: false,
   },
   {
     id: 'verre-tumbler',
@@ -131,6 +141,7 @@ export const produits: Produit[] = [
     stock: 8,
     image: '/images/articles/pdt=verre-tumbler.png',
     dejaCommande: false,
+    essentiel: false,
   },
   {
     id: 'pichet-verre',
@@ -143,6 +154,7 @@ export const produits: Produit[] = [
     stock: 30,
     image: '/images/articles/pdt=pichet.png',
     dejaCommande: false,
+    essentiel: false,
   },
 ];
 

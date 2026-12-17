@@ -14,6 +14,7 @@ interface Props {
   profil: 'visiteur' | 'client';
   nbArticles?: number;
   etablissement?: string;
+  onSeConnecter?: () => void;
 }
 
 const categoriesGauche = ['Vaisselle', 'Petit matériel', 'Hygiène', 'Emballages'];
@@ -65,7 +66,7 @@ function MenuServices() {
   );
 }
 
-export default function Navbar({ profil, nbArticles = 0, etablissement = 'Le Bistrot des Halles' }: Props) {
+export default function Navbar({ profil, nbArticles = 0, etablissement = 'Le Bistrot des Halles', onSeConnecter }: Props) {
   const [menuOuvert, setMenuOuvert] = useState<MenuOuvert>(null);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -151,7 +152,7 @@ export default function Navbar({ profil, nbArticles = 0, etablissement = 'Le Bis
           <div className="flex items-center gap-5 shrink-0">
             {profil === 'visiteur' ? (
               <>
-                <Bouton variante="03" href="/connexion">Se connecter</Bouton>
+                <Bouton variante="03" onClick={onSeConnecter}>Se connecter</Bouton>
                 <Bouton variante="cta" href="/creer-un-compte">Créer un compte</Bouton>
                 <BoutonPanier nb={nbArticles} />
               </>

@@ -1,9 +1,10 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useRef } from 'react';
 import Contact from '../icones/Contact';
 import Fermer from '../icones/Fermer';
 import Envoyer from '../icones/Envoyer';
+import Modale from '../feedback/Modale';
 
 interface Message {
   id: string;
@@ -27,26 +28,12 @@ export default function FenetreChat({ connecte, onFermer }: Props) {
     },
   ]);
   const [saisie, setSaisie] = useState('');
-  const fenetrRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const titreId = 'fenetre-chat-titre';
 
   const nomCommercial = connecte ? 'Claire Martin' : 'Service commercial';
   const soustitre = connecte ? 'Votre commerciale attitrée · en ligne' : 'Comptoir Pro · lun.–ven. 8h–18h';
   const nomCourt = connecte ? 'Claire' : 'Comptoir Pro';
-
-  useEffect(() => {
-    inputRef.current?.focus();
-
-    function handleKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') onFermer();
-    }
-    document.addEventListener('keydown', handleKey);
-    return () => document.removeEventListener('keydown', handleKey);
-  }, [onFermer]);
-
-  function handleOverlayClick(e: React.MouseEvent) {
-    if (e.target === e.currentTarget) onFermer();
-  }
 
   function envoyer() {
     const texte = saisie.trim();
@@ -66,19 +53,10 @@ export default function FenetreChat({ connecte, onFermer }: Props) {
   }
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center"
-      style={{ background: 'rgba(24,16,41,0.4)' }}
-      onClick={handleOverlayClick}
-    >
+    <Modale onFermer={onFermer} aria-labelledby={titreId}>
       <div
-        ref={fenetrRef}
-        role="dialog"
-        aria-modal="true"
-        aria-label={`Chat avec ${nomCommercial}`}
         className="w-[380px] bg-creme-100 rounded-bloc overflow-hidden flex flex-col"
         style={{ boxShadow: '0 12px 32px rgba(24,16,41,0.22)' }}
-        onClick={e => e.stopPropagation()}
       >
         {/* En-tête */}
         <div className="bg-vert-500 px-5 py-4 flex items-center gap-3">
@@ -86,7 +64,7 @@ export default function FenetreChat({ connecte, onFermer }: Props) {
             <Contact size={20} className="text-blanc" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-[16px] font-semibold text-blanc truncate">{nomCommercial}</p>
+            <p id={titreId} className="text-[16px] font-semibold text-blanc truncate">{nomCommercial}</p>
             <p className="text-petit text-vert-100">{soustitre}</p>
           </div>
           <button
@@ -103,9 +81,7 @@ export default function FenetreChat({ connecte, onFermer }: Props) {
         <div className="h-[280px] overflow-y-auto p-5 flex flex-col gap-2">
           {messages.map(msg => (
             <div key={msg.id} className={msg.auteur === 'client' ? 'flex flex-col items-end' : 'flex flex-col items-start'}>
-              <div
-                className="max-w-[280px] bg-blanc border border-bordure rounded-carte px-[14px] py-3 text-corps text-encre"
-              >
+              <div className="max-w-[280px] bg-blanc border border-bordure rounded-carte px-[14px] py-3 text-corps text-encre">
                 {msg.texte}
               </div>
               <span className="text-petit text-encre-secondaire mt-1">
@@ -136,6 +112,6 @@ export default function FenetreChat({ connecte, onFermer }: Props) {
           </button>
         </div>
       </div>
-    </div>
+    </Modale>
   );
 }

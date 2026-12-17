@@ -12,7 +12,7 @@ export default function CarteSecteur({ titre, description, href, imageUrl }: Pro
   return (
     <Link
       href={href}
-      className="group relative flex flex-col justify-start w-full rounded-carte overflow-hidden"
+      className="cs-card group relative flex flex-col w-full rounded-carte overflow-hidden"
       style={{ minHeight: 326 }}
     >
       {/* Photo de fond */}
@@ -22,36 +22,93 @@ export default function CarteSecteur({ titre, description, href, imageUrl }: Pro
         aria-hidden="true"
       />
 
-      {/* Voile dégradé */}
+      {/* Voile repos */}
       <div
-        className="absolute inset-0 transition-all duration-200"
-        style={{
-          background: 'linear-gradient(to bottom, rgba(24,16,41,0.6) 0%, rgba(24,16,41,0.1) 50%, rgba(24,16,41,0) 100%)',
-        }}
-        aria-hidden="true"
-      />
-      <div
-        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-        style={{
-          background: 'linear-gradient(to top, rgba(24,16,41,0.9) 0%, rgba(24,16,41,0.45) 50%, rgba(24,16,41,0.1) 100%)',
-        }}
+        className="cs-voile-repos absolute inset-0"
+        style={{ background: 'linear-gradient(to bottom, rgba(24,16,41,0.6) 0%, rgba(24,16,41,0.1) 50%, rgba(24,16,41,0) 100%)' }}
         aria-hidden="true"
       />
 
-      {/* Contenu */}
-      <div className="relative flex flex-col gap-3 p-6 h-full transition-all duration-200 group-hover:justify-end">
+      {/* Voile survol */}
+      <div
+        className="cs-voile-survol absolute inset-0"
+        style={{ background: 'linear-gradient(to top, rgba(24,16,41,0.9) 0%, rgba(24,16,41,0.45) 50%, rgba(24,16,41,0.1) 100%)' }}
+        aria-hidden="true"
+      />
+
+      {/* Contenu ancré en bas */}
+      <div className="cs-contenu absolute inset-x-0 bottom-0 flex flex-col gap-3 p-6">
         <h3 className="text-titre-02 font-semibold text-blanc">{titre}</h3>
+
         {description && (
-          <p className="text-corps text-blanc opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-            {description}
-          </p>
+          <p className="cs-secondaire text-corps text-blanc">{description}</p>
         )}
-        <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+
+        <div className="cs-secondaire">
           <Bouton variante="01" pleineLargeur fleche>
             Découvrir
           </Bouton>
         </div>
       </div>
+
+      <style>{`
+        :root {
+          --cs-ease: cubic-bezier(0.22, 1, 0.36, 1);
+          --cs-dur: 400ms;
+        }
+
+        .cs-voile-repos {
+          opacity: 1;
+          transition: opacity var(--cs-dur) var(--cs-ease);
+        }
+        .cs-card:hover .cs-voile-repos {
+          opacity: 0;
+        }
+
+        .cs-voile-survol {
+          opacity: 0;
+          transition: opacity var(--cs-dur) var(--cs-ease);
+        }
+        .cs-card:hover .cs-voile-survol {
+          opacity: 1;
+        }
+
+        .cs-contenu {
+          transform: translateY(calc(-100% + 72px));
+          transition: transform var(--cs-dur) var(--cs-ease);
+        }
+        .cs-card:hover .cs-contenu {
+          transform: translateY(0);
+        }
+
+        .cs-secondaire {
+          opacity: 0;
+          transform: translateY(8px);
+          transition:
+            opacity var(--cs-dur) var(--cs-ease) 80ms,
+            transform var(--cs-dur) var(--cs-ease) 80ms;
+        }
+        .cs-card:hover .cs-secondaire {
+          opacity: 1;
+          transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .cs-voile-repos,
+          .cs-voile-survol,
+          .cs-contenu,
+          .cs-secondaire {
+            transition: none !important;
+          }
+          .cs-contenu {
+            transform: none !important;
+          }
+          .cs-secondaire {
+            opacity: 1 !important;
+            transform: none !important;
+          }
+        }
+      `}</style>
     </Link>
   );
 }

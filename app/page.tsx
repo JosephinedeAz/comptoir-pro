@@ -3,6 +3,7 @@ import CarteSelection from "@/components/cartes/CarteSelection";
 import CarteUnivers from "@/components/cartes/CarteUnivers";
 import BandeauCompte from "@/components/cartes/BandeauCompte";
 import Bouton from "@/components/boutons/Bouton";
+import BoutonConnexionHero from "@/components/compte/BoutonConnexionHero";
 
 const secteurs = [
   {
@@ -97,9 +98,7 @@ export default function PageAccueil() {
                 Créer un compte
               </Bouton>
               <div className="flex justify-center">
-                <Bouton variante="03">
-                  Déjà client ? Se connecter
-                </Bouton>
+                <BoutonConnexionHero />
               </div>
             </div>
           </div>

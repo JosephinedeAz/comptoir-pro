@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Reset des valeurs par défaut Tailwind ── */
+  --color-*: initial;
+  --radius-*: initial;
+
+  /* ── Couleurs conservées ── */
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Verts */
+  --color-vert-700: #36452A;
+  --color-vert-500: #4A5D3A;
+  --color-vert-100: #E4E9DA;
+
+  /* Terracotta — 700 autorisé en texte, 500 décoratif uniquement */
+  --color-terracotta-700: #8E5136;
+  --color-terracotta-500: #AD7558;
+
+  /* Encre */
+  --color-encre: #181029;
+  --color-encre-secondaire: #5E5868;
+
+  /* Neutres */
+  --color-bordure: #D9CBB0;
+  --color-creme-200: #F1E7CB;
+  --color-creme-100: #FCF0DC;
+  --color-blanc: #FFFFFF;
+
+  /* États */
+  --color-succes: #2F7A4B;
+  --color-succes-fond: #E3F1E7;
+  --color-alerte: #9A5B00;
+  --color-alerte-fond: #F8E1BD;
+  --color-erreur: #B3261E;
+  --color-erreur-fond: #FBE6E4;
+
+  /* ── Rayons ── */
+  --radius-controle: 2px;
+  --radius-carte: 4px;
+  --radius-bloc: 28px;
+  --radius-plein: 999px;
+
+  /* ── Police ── */
+  --font-sans: var(--font-sans);
+
+  /* ── Typographie ── */
+  --text-display-01: 80px;
+  --text-display-01--line-height: 105%;
+  --text-display-01--font-weight: 600;
+  --text-display-01--letter-spacing: -0.02em;
+
+  --text-display-02: 56px;
+  --text-display-02--line-height: 110%;
+  --text-display-02--font-weight: 600;
+  --text-display-02--letter-spacing: -0.01em;
+
+  --text-titre-01: 40px;
+  --text-titre-01--line-height: 120%;
+  --text-titre-01--font-weight: 600;
+
+  --text-titre-02: 32px;
+  --text-titre-02--line-height: 120%;
+  --text-titre-02--font-weight: 600;
+
+  --text-titre-03: 24px;
+  --text-titre-03--line-height: 130%;
+  --text-titre-03--font-weight: 600;
+
+  --text-nav: 16px;
+  --text-nav--line-height: 140%;
+  --text-nav--font-weight: 400;
+
+  --text-corps-l: 18px;
+  --text-corps-l--line-height: 150%;
+  --text-corps-l--font-weight: 400;
+
+  --text-corps: 16px;
+  --text-corps--line-height: 150%;
+  --text-corps--font-weight: 400;
+
+  --text-label: 14px;
+  --text-label--line-height: 140%;
+  --text-label--font-weight: 500;
+
+  --text-petit: 13px;
+  --text-petit--line-height: 140%;
+  --text-petit--font-weight: 400;
+
+  --text-prix-l: 28px;
+  --text-prix-l--line-height: 120%;
+  --text-prix-l--font-weight: 600;
+
+  --text-prix: 20px;
+  --text-prix--line-height: 130%;
+  --text-prix--font-weight: 600;
+
+  --text-bouton: 16px;
+  --text-bouton--line-height: 100%;
+  --text-bouton--font-weight: 600;
+}
+
+body {
+  font-family: var(--font-sans), sans-serif;
+  font-size: var(--text-corps);
+  line-height: var(--text-corps--line-height);
+  font-weight: var(--text-corps--font-weight);
+  color: var(--color-encre);
+  background-color: var(--color-creme-100);
+}

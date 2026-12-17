@@ -1,0 +1,99 @@
+'use client';
+
+import { useState } from 'react';
+import SelecteurQuantite from '../saisie/SelecteurQuantite';
+import Bouton from '../boutons/Bouton';
+
+export interface DonneesProduit {
+  id: string;
+  nom: string;
+  reference: string;
+  tailleLot: number;
+  prixLot: number;
+  prixUnitaire: number;
+  stock: number;
+  imageUrl?: string;
+}
+
+interface Props {
+  etat: 'defaut' | 'ajoute' | 'rupture';
+  produit: DonneesProduit;
+  connecte?: boolean;
+  onAjouter?: (id: string, quantite: number) => void;
+}
+
+export default function CarteProduit({ etat, produit, connecte = false, onAjouter }: Props) {
+  const [quantite, setQuantite] = useState(1);
+
+  function fmt2(n: number) {
+    return n.toFixed(2).replace('.', ',');
+  }
+
+  return (
+    <div className="w-[296px] bg-blanc border border-bordure rounded-carte p-4 flex flex-col gap-3">
+      {/* Photo */}
+      <div
+        className="h-[180px] rounded-controle bg-creme-200"
+        style={produit.imageUrl ? { backgroundImage: `url(${produit.imageUrl})`, backgroundSize: 'cover' } : {}}
+        aria-hidden="true"
+      />
+
+      {/* Nom + ref */}
+      <div className="flex flex-col gap-1">
+        <span className="text-[18px] font-medium text-encre">{produit.nom}</span>
+        <span className="text-petit text-encre-secondaire">Réf. {produit.reference} · Lot de {produit.tailleLot}</span>
+      </div>
+
+      {/* Prix */}
+      <div className="flex flex-col gap-0.5">
+        <div className="flex items-center gap-2">
+          <span className="text-prix text-encre">{fmt2(produit.prixLot)} € HT / lot</span>
+          {connecte && (
+            <span className="text-petit text-vert-700 bg-vert-100 rounded-plein px-2 py-0.5">
+              Votre prix
+            </span>
+          )}
+        </div>
+        <span className="text-petit text-encre-secondaire">{fmt2(produit.prixUnitaire)} € HT / u.</span>
+      </div>
+
+      {/* Stock */}
+      <span className="text-petit">
+        {etat === 'rupture' ? (
+          <span className="text-erreur">● Rupture de stock · réassort sous 10 jours</span>
+        ) : (
+          <span className="text-succes">● En stock · {produit.stock} lots</span>
+        )}
+      </span>
+
+      {/* Ajout */}
+      <div className="flex flex-col gap-[10px]">
+        <SelecteurQuantite
+          valeur={quantite}
+          max={produit.stock}
+          tailleLot={produit.tailleLot}
+          etat={etat === 'rupture' ? 'desactive' : etat === 'defaut' && produit.stock === 0 ? 'desactive' : 'defaut'}
+          onChange={setQuantite}
+        />
+        {etat === 'ajoute' ? (
+          <button
+            type="button"
+            className="w-full h-10 px-5 rounded-controle border border-[1.5px] text-bouton font-semibold bg-vert-100 text-vert-700 border-vert-700 transition-all duration-200"
+            disabled
+          >
+            ✓ Ajouté
+          </button>
+        ) : (
+          <Bouton
+            variante="02"
+            pleineLargeur
+            disabled={etat === 'rupture'}
+            onClick={() => onAjouter?.(produit.id, quantite)}
+          >
+            {etat === 'rupture' ? 'Indisponible' : 'Ajouter'}
+          </Bouton>
+        )}
+      </div>
+    </div>
+  );
+}

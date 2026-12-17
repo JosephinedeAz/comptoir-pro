@@ -3,6 +3,10 @@ import type { Metadata } from 'next';
 import { produits } from '@/data/produits';
 import FilAriane from '@/components/navigation/FilAriane';
 
+export function generateStaticParams() {
+  return produits.map(p => ({ id: p.id }));
+}
+
 interface Props {
   params: Promise<{ id: string }>;
 }

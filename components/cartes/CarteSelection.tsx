@@ -5,6 +5,7 @@ interface Props {
   surtitre?: string;
   titre?: string;
   description?: string;
+  lien?: string;
   href?: string;
   imageUrl?: string;
 }
@@ -14,6 +15,7 @@ export default function CarteSelection({
   surtitre = 'Sélection de saison',
   titre = 'Prêts pour Noël',
   description = 'Vaisselle de fête, nappage et emballages traiteur pour vos menus de fin d\'année.',
+  lien = 'Voir la sélection →',
   href = '#',
   imageUrl,
 }: Props) {
@@ -57,7 +59,7 @@ export default function CarteSelection({
         <p className={isGrande ? 'text-corps-l' : 'text-corps'}>
           {description}
         </p>
-        <span className="text-bouton font-semibold">Voir la sélection →</span>
+        <span className="text-bouton font-semibold">{lien}</span>
       </div>
     </Link>
   );

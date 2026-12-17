@@ -9,12 +9,13 @@ interface Props {
   valeur: number;
   max: number;
   tailleLot: number;
+  prixLot?: number;
   etat?: EtatSelecteur;
   message?: string;
   onChange: (v: number) => void;
 }
 
-export default function SelecteurQuantite({ valeur, max, tailleLot, etat = 'defaut', message, onChange }: Props) {
+export default function SelecteurQuantite({ valeur, max, tailleLot, prixLot, etat = 'defaut', message, onChange }: Props) {
   const [saisie, setSaisie] = useState(String(valeur));
   const [erreurLocale, setErreurLocale] = useState<string | undefined>();
 
@@ -109,7 +110,9 @@ export default function SelecteurQuantite({ valeur, max, tailleLot, etat = 'defa
           {erreur
             ? erreur
             : estMax
-            ? `Maximum disponible : ${max} lots`
+            ? `${max} max`
+            : prixLot
+            ? `= ${valeur * tailleLot} unités · ${(valeur * prixLot).toFixed(2).replace('.', ',')} € HT`
             : `= ${valeur * tailleLot} unités`}
         </span>
       )}

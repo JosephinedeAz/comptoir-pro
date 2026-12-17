@@ -1,14 +1,24 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import MenuEspaceClient from './MenuEspaceClient';
+import type { ItemId } from './MenuEspaceClient';
 
 interface Props {
   etablissement: string;
 }
 
+function detecterActif(pathname: string): ItemId {
+  if (pathname.startsWith('/espace/commandes')) return 'mes-commandes';
+  if (pathname.startsWith('/espace/commercial')) return 'mon-commercial';
+  if (pathname.startsWith('/espace/profil')) return 'mon-profil';
+  return 'tableau-de-bord';
+}
+
 export default function CompteClient({ etablissement }: Props) {
   const [ouvert, setOuvert] = useState(false);
+  const pathname = usePathname();
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -39,7 +49,7 @@ export default function CompteClient({ etablissement }: Props) {
       </button>
       {ouvert && (
         <div className="absolute top-full right-0 mt-2 z-50">
-          <MenuEspaceClient actif="tableau-de-bord" />
+          <MenuEspaceClient actif={detecterActif(pathname)} />
         </div>
       )}
     </div>

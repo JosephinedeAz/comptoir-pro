@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
-import { derniereCommande, type Commande } from '@/data/commandes';
+import { historiqueCommandes, type Commande } from '@/data/commandes';
 
 interface ResultatConfirmation {
   ok: boolean;
@@ -33,9 +33,9 @@ const NUMERO_INITIAL = 123;
 function charger(): Commande[] {
   try {
     const raw = sessionStorage.getItem(CLE);
-    return raw ? JSON.parse(raw) : [derniereCommande];
+    return raw ? JSON.parse(raw) : historiqueCommandes;
   } catch {
-    return [derniereCommande];
+    return historiqueCommandes;
   }
 }
 

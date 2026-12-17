@@ -1,15 +1,15 @@
 import Link from 'next/link';
 
-type ItemId = 'tableau-de-bord' | 'mes-commandes' | 'commande-express' | 'mon-commercial' | 'mon-profil';
+export type ItemId = 'tableau-de-bord' | 'mes-commandes' | 'commande-express' | 'mon-commercial' | 'mon-profil';
 
 interface Props { actif: ItemId }
 
 const items: { id: ItemId; label: string; href: string }[] = [
   { id: 'tableau-de-bord', label: 'Tableau de bord', href: '/espace/tableau-de-bord' },
   { id: 'mes-commandes', label: 'Mes commandes', href: '/espace/commandes' },
-  { id: 'commande-express', label: 'Commande express', href: '/espace/commande-express' },
+  { id: 'commande-express', label: 'Commande express', href: '#' },
   { id: 'mon-commercial', label: 'Mon commercial', href: '/espace/commercial' },
-  { id: 'mon-profil', label: 'Mon profil', href: '/espace/profil' },
+  { id: 'mon-profil', label: 'Mon profil', href: '#' },
 ];
 
 export default function MenuEspaceClient({ actif }: Props) {

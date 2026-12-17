@@ -9,7 +9,7 @@ export function validerQuantite(saisie: string, stock: number): ResultatQuantite
     return { ok: false, message: 'Veuillez saisir une quantité.' };
   }
 
-  const num = Number(trimmed);
+  const num = Number(trimmed.replace(',', '.'));
 
   if (isNaN(num) || trimmed === '') {
     return { ok: false, message: 'Veuillez saisir un nombre entier de lots.' };

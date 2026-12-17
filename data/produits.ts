@@ -7,7 +7,10 @@ export interface Produit {
   tailleLot: number;
   prixLot: number;
   stock: number;
+  prixPublic?: number;
   image?: string;
+  imageFiche?: string;
+  caracteristiques?: string;
   dejaCommande: boolean;
   essentiel: boolean;
 }
@@ -22,7 +25,10 @@ export const produits: Produit[] = [
     tailleLot: 24,
     prixLot: 86.40,
     stock: 120,
+    prixPublic: 108.00,
     image: '/images/articles/pdt=verre-a-pied-lyon.png',
+    imageFiche: '/images/articles/fiche=verre-a-pied-lyon.png',
+    caracteristiques: 'Contenance 25 cl · Hauteur 19 cm · Verre trempé · Passe au lave-vaisselle professionnel',
     dejaCommande: true,
     essentiel: true,
   },

@@ -45,7 +45,7 @@ export default function SectionEspace() {
     const toutesValides = lignes.every(l => l.quantite >= 1 && l.quantite <= l.produit.stock);
     if (!toutesValides) return;
     vider();
-    lignes.forEach(l => ajouter(l.produitId, l.quantite));
+    lignes.forEach(l => ajouter(l.produitId, l.quantite, l.quantiteDemandee !== l.quantite ? l.quantiteDemandee : undefined));
     setAjoute(true);
   }
 

@@ -11,6 +11,7 @@ export interface ProduitLigne {
   quantite: number;
   stock: number;
   imageUrl?: string;
+  quantiteDemandee?: number;
 }
 
 interface Props {
@@ -72,9 +73,9 @@ export default function LignePanier({ mode, produit, onQuantiteChange, onSupprim
         )}
       </div>
 
-      {mode === 'ajustee' && (
+      {mode === 'ajustee' && produit.quantiteDemandee !== undefined && (
         <Message type="alerte">
-          Quantité ajustée au stock disponible : {produit.stock} lots au lieu de {produit.quantite} (dernière commande).
+          Quantité ajustée au stock disponible : {produit.quantite} lots au lieu de {produit.quantiteDemandee} (dernière commande).
         </Message>
       )}
     </div>

@@ -7,13 +7,14 @@ import { getProduitById } from '@/data/produits';
 export interface LignePanier {
   produitId: string;
   quantite: number;
+  quantiteDemandee?: number;
 }
 
 interface PanierContextType {
   lignes: LignePanier[];
   nbArticles: number;
   totalHT: number;
-  ajouter: (produitId: string, quantite: number) => void;
+  ajouter: (produitId: string, quantite: number, quantiteDemandee?: number) => void;
   modifier: (produitId: string, quantite: number) => void;
   retirer: (produitId: string) => void;
   vider: () => void;
@@ -63,7 +64,7 @@ export function PanierProvider({ children }: { children: React.ReactNode }) {
     sauvegarder(nouvelles);
   }
 
-  const ajouter = useCallback((produitId: string, quantite: number) => {
+  const ajouter = useCallback((produitId: string, quantite: number, quantiteDemandee?: number) => {
     const produit = getProduitById(produitId);
     if (!produit) return;
     const resultat = validerQuantite(String(quantite), produit.stock);
@@ -71,8 +72,8 @@ export function PanierProvider({ children }: { children: React.ReactNode }) {
     setLignes(prev => {
       const existante = prev.find(l => l.produitId === produitId);
       const nouvelles = existante
-        ? prev.map(l => l.produitId === produitId ? { ...l, quantite: l.quantite + resultat.valeur } : l)
-        : [...prev, { produitId, quantite: resultat.valeur }];
+        ? prev.map(l => l.produitId === produitId ? { ...l, quantite: l.quantite + resultat.valeur, quantiteDemandee } : l)
+        : [...prev, { produitId, quantite: resultat.valeur, quantiteDemandee }];
       sauvegarder(nouvelles);
       return nouvelles;
     });

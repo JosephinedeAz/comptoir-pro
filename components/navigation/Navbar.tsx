@@ -101,7 +101,6 @@ export default function Navbar({ profil, nbArticles = 0, etablissement = 'Le Bis
         { id: 'secteurs' as const, label: 'Secteurs' },
         { id: 'categories' as const, label: 'Catégories' },
         { id: null as unknown as MenuOuvert, label: 'Mon catalogue', href: '/mon-catalogue' },
-        { id: null as unknown as MenuOuvert, label: 'Commander à nouveau', href: '/espace' },
       ];
 
   return (
@@ -121,7 +120,7 @@ export default function Navbar({ profil, nbArticles = 0, etablissement = 'Le Bis
           </Link>
 
           {/* Entrées */}
-          <div className={['flex items-center', profil === 'client' ? 'gap-4' : 'gap-8'].join(' ')}>
+          <div className="flex items-center gap-8">
             {entrees.map(e => {
               if ('href' in e && e.href) {
                 const actif = pathname === e.href;

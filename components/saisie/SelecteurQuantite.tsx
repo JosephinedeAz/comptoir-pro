@@ -113,7 +113,7 @@ export default function SelecteurQuantite({ valeur, max, tailleLot, prixLot, eta
             ? `${max} max`
             : prixLot
             ? `= ${valeur * tailleLot} unités · ${(valeur * prixLot).toFixed(2).replace('.', ',')} € HT`
-            : `= ${valeur * tailleLot} unités`}
+            : `${valeur} lot${valeur > 1 ? 's' : ''}`}
         </span>
       )}
     </div>

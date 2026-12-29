@@ -69,7 +69,7 @@ export default function SectionEspace() {
           <p className="text-corps text-encre-secondaire">Vos produits habituels et vos prix négociés, réunis au même endroit.</p>
         </div>
 
-        <div className="flex gap-4">
+        <div className="grid grid-cols-2 gap-4 [&>div]:w-full">
           {produitsCatalogue.map(p => (
             <CarteProduit
               key={p.id}
@@ -90,7 +90,7 @@ export default function SectionEspace() {
           ))}
         </div>
 
-        <Bouton variante="02" href="/mon-catalogue">
+        <Bouton variante="02" href="/mon-catalogue" fleche>
           Voir mon catalogue
         </Bouton>
       </div>

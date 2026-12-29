@@ -34,19 +34,24 @@ export default function CarteProduit({ etat, produit, connecte = false, onAjoute
   }
 
   return (
-    <div className="w-[296px] bg-blanc border border-bordure rounded-carte p-4 flex flex-col gap-3">
-      {/* Photo + Nom (liens vers la fiche) */}
-      <Link href={`/produit/${produit.id}`} className="flex flex-col gap-3 group">
-        <div
-          className="h-[180px] rounded-controle bg-creme-200"
-          style={produit.imageUrl ? { backgroundImage: `url(${produit.imageUrl})`, backgroundSize: 'cover' } : {}}
-          aria-hidden="true"
-        />
-        <div className="flex flex-col gap-1">
-          <span className="text-[18px] font-medium text-encre group-hover:underline">{produit.nom}</span>
-          <span className="text-petit text-encre-secondaire">Réf. {produit.reference} · Lot de {produit.tailleLot}</span>
-        </div>
-      </Link>
+    <div className="w-[296px] bg-blanc border border-bordure rounded-carte p-4 flex flex-col gap-3 relative">
+      {/* Photo */}
+      <div
+        className="h-[180px] rounded-controle bg-creme-200"
+        style={produit.imageUrl ? { backgroundImage: `url(${produit.imageUrl})`, backgroundSize: 'cover' } : {}}
+        aria-hidden="true"
+      />
+
+      {/* Nom — lien étendu à toute la carte via after */}
+      <div className="flex flex-col gap-1">
+        <Link
+          href={`/produit/${produit.id}`}
+          className="text-[18px] font-medium text-encre hover:underline after:absolute after:inset-0"
+        >
+          {produit.nom}
+        </Link>
+        <span className="text-petit text-encre-secondaire">Réf. {produit.reference} · Lot de {produit.tailleLot}</span>
+      </div>
 
       {/* Prix */}
       <div className="flex flex-col gap-0.5">
@@ -70,8 +75,8 @@ export default function CarteProduit({ etat, produit, connecte = false, onAjoute
         )}
       </span>
 
-      {/* Ajout */}
-      <div className="flex flex-col gap-[10px]">
+      {/* Ajout — au-dessus du lien */}
+      <div className="relative z-10 flex flex-col gap-[10px]">
         <SelecteurQuantite
           valeur={quantite}
           max={stockActuel}

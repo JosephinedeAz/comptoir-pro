@@ -1,18 +1,19 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import Link from 'next/link';
 import { produits, getPrixUnitaire } from '@/data/produits';
 import { derniereCommande } from '@/data/commandes';
 import { usePanier } from '@/lib/panier';
 import { useStock } from '@/lib/stock';
-import CarteProduitCompacte from '@/components/cartes/CarteProduitCompacte';
+import CarteProduit from '@/components/cartes/CarteProduit';
 import SelecteurQuantite from '@/components/saisie/SelecteurQuantite';
 import Message from '@/components/feedback/Message';
 import Bouton from '@/components/boutons/Bouton';
+import CommandeExpress from '@/components/sections/CommandeExpress';
 import { montant } from '@/lib/format';
 
-const produitsDejaCommandesIds = ['verre-a-pied-lyon', 'serviette-ouate', 'gobelet-bistrot', 'film-etirable'];
+const derniereCommandeIds = derniereCommande.lignes.map(l => l.produitId);
+const produitsCatalogue = produits.filter(p => p.dejaCommande && !derniereCommandeIds.includes(p.id));
 
 type Ligne = { produitId: string; quantiteDemandee: number; quantite: number; produit: (typeof produits)[0] };
 
@@ -21,6 +22,7 @@ export default function SectionEspace() {
   const { pret, stockDe } = useStock();
   const [lignes, setLignes] = useState<Ligne[]>([]);
   const [ajoute, setAjoute] = useState(false);
+  const [ajouteIds, setAjouteIds] = useState<Set<string>>(new Set());
   const initialisee = useRef(false);
 
   useEffect(() => {
@@ -36,8 +38,6 @@ export default function SectionEspace() {
       };
     }));
   }, [pret, stockDe]);
-
-  const produitsCompacts = produitsDejaCommandesIds.map(id => produits.find(p => p.id === id)!);
 
   const lignesAjustees = lignes.filter(l => l.quantite < l.quantiteDemandee);
   const totalHT = lignes.reduce((acc, l) => acc + l.produit.prixLot * l.quantite, 0);
@@ -55,6 +55,11 @@ export default function SectionEspace() {
     setAjoute(true);
   }
 
+  function handleAjouterProduit(id: string, quantite: number) {
+    ajouter(id, quantite);
+    setAjouteIds(prev => new Set([...prev, id]));
+  }
+
   return (
     <div className="flex gap-6 items-start">
       {/* Bloc gauche — Mon catalogue */}
@@ -65,15 +70,22 @@ export default function SectionEspace() {
         </div>
 
         <div className="flex gap-4">
-          {produitsCompacts.map(p => (
-            <CarteProduitCompacte
+          {produitsCatalogue.map(p => (
+            <CarteProduit
               key={p.id}
-              produitId={p.id}
-              nom={p.nom}
-              prixLot={p.prixLot}
-              prixUnitaire={getPrixUnitaire(p)}
-              href={`/produit/${p.id}`}
-              imageUrl={p.image}
+              etat={ajouteIds.has(p.id) ? 'ajoute' : 'defaut'}
+              produit={{
+                id: p.id,
+                nom: p.nom,
+                reference: p.ref,
+                tailleLot: p.tailleLot,
+                prixLot: p.prixLot,
+                prixUnitaire: getPrixUnitaire(p),
+                stock: p.stock,
+                imageUrl: p.image,
+              }}
+              connecte
+              onAjouter={handleAjouterProduit}
             />
           ))}
         </div>
@@ -83,8 +95,9 @@ export default function SectionEspace() {
         </Bouton>
       </div>
 
-      {/* Bloc droit — Commander à nouveau */}
-      <div className="flex-1 bg-vert-100 rounded-bloc p-10 flex flex-col gap-5">
+      {/* Bloc droit — Commander à nouveau + emplacement futur */}
+      <div className="flex-1 flex flex-col gap-6">
+      <div className="bg-vert-100 rounded-bloc p-10 flex flex-col gap-5">
         <div className="flex flex-col gap-1">
           <h2 className="text-titre-03 font-semibold text-vert-700">Commander à nouveau</h2>
           <span className="text-label font-medium text-encre">Dernière commande du {derniereCommande.date}</span>
@@ -140,6 +153,8 @@ export default function SectionEspace() {
             Voir le détail
           </Bouton>
         </div>
+      </div>
+      <CommandeExpress />
       </div>
     </div>
   );

@@ -116,7 +116,7 @@ export default function Navbar({ profil, nbArticles = 0, etablissement = 'Le Bis
         {/* Barre principale */}
         <div className="flex items-center gap-6">
           {/* Logo */}
-          <Link href="/" className="text-[24px] font-semibold text-encre shrink-0 hover:opacity-80 transition-opacity duration-200">
+          <Link href={profil === 'client' ? '/espace' : '/'} className="text-[24px] font-semibold text-encre shrink-0 hover:opacity-80 transition-opacity duration-200">
             COMPTOIR PRO
           </Link>
 

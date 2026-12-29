@@ -7,7 +7,7 @@ interface Props { actif: ItemId }
 const items: { id: ItemId; label: string; href: string }[] = [
   { id: 'tableau-de-bord', label: 'Tableau de bord', href: '/espace/tableau-de-bord' },
   { id: 'mes-commandes', label: 'Mes commandes', href: '/espace/commandes' },
-  { id: 'commande-express', label: 'Commande express', href: '#' },
+  { id: 'commande-express', label: 'Commande express', href: '/espace#commande-express' },
   { id: 'mon-commercial', label: 'Mon commercial', href: '/espace/commercial' },
   { id: 'mon-profil', label: 'Mon profil', href: '#' },
 ];

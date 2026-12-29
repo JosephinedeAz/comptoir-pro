@@ -1,3 +1,4 @@
+import RedirectionEspace from "@/components/compte/RedirectionEspace";
 import CarteSecteur from "@/components/cartes/CarteSecteur";
 import CarteUnivers from "@/components/cartes/CarteUnivers";
 import BandeauCompte from "@/components/cartes/BandeauCompte";
@@ -62,6 +63,7 @@ const univers = [
 export default function PageAccueil() {
   return (
     <div className="mt-[78px] mb-16 flex flex-col gap-8">
+      <RedirectionEspace />
       {/* Hero */}
       <section className="bg-creme-100 border border-bordure rounded-bloc p-6">
         <div className="flex gap-4" style={{ height: 668 }}>

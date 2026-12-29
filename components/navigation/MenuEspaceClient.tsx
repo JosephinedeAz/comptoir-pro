@@ -14,7 +14,7 @@ const items: { id: ItemId; label: string; href: string }[] = [
 
 export default function MenuEspaceClient({ actif }: Props) {
   return (
-    <nav className="w-[260px] bg-creme-100 rounded-carte py-4 px-3 flex flex-col gap-1">
+    <nav className="w-full bg-creme-100 rounded-carte py-4 px-3 flex flex-col gap-1">
       <span className="text-petit text-encre-secondaire px-3 pb-2 block">Espace client</span>
       {items.map(item => (
         <Link

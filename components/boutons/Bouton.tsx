@@ -26,7 +26,7 @@ const baseBlock =
 
 function Fleche({ className }: { className: string }) {
   return (
-    <span className={`relative inline-flex items-center overflow-hidden ${className}`}>
+    <span className={`relative inline-flex items-center overflow-hidden h-3 ${className}`}>
       <span className="block h-[1.5px] w-[34px] bg-current transition-all duration-200 group-hover:w-[82px]" />
       <span className="absolute right-0 flex flex-col items-center">
         <span className="block w-[6px] h-[1.5px] bg-current rotate-45 origin-right translate-y-[1px]" />

@@ -58,9 +58,9 @@ export default function ContenuPanier() {
 
       {/* Contenu */}
       {nbProduits > 0 && (
-        <div className="flex gap-6 items-start">
+        <div className="grid grid-cols-12 gap-6 items-start">
           {/* Lignes */}
-          <div className="flex-1 bg-creme-100 rounded-bloc px-6 pt-4 pb-8 flex flex-col">
+          <div className="col-span-8 min-w-0 bg-creme-100 rounded-bloc px-6 pt-4 pb-8 flex flex-col">
             {lignesAvecProduit.map(l => (
               <LignePanier
                 key={l.id}
@@ -79,11 +79,13 @@ export default function ContenuPanier() {
           </div>
 
           {/* Total */}
-          <TotalCommande
-            contexte="panier"
-            sousTotal={sousTotal}
-            onAction={handleVerifier}
-          />
+          <div className="col-span-4 min-w-0">
+            <TotalCommande
+              contexte="panier"
+              sousTotal={sousTotal}
+              onAction={handleVerifier}
+            />
+          </div>
         </div>
       )}
     </div>

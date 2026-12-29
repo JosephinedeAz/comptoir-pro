@@ -35,3 +35,6 @@ Commande de démo CP-2026-00123 : Carafe ×1 + Serviette ×5 + Film ×3 + Verre 
 7. Commande confirmée → stock décrémenté une seule fois (double clic, rechargement, retour arrière : aucun second décrément).
 8. Après confirmation : récap (n°, lignes, HT / TVA 20 % / TTC), panier vidé, compteur à 0.
 9. Stock décrémenté visible ensuite sur la fiche.
+
+## Mise en page
+Toutes les mises en page en colonnes utilisent `grid grid-cols-12 gap-6`, enfants en `col-span-N min-w-0`. Pas de `flex gap` ni de largeurs fixes en px pour les blocs de mise en page. `Conteneur` (`max-w-[1392px] px-10 mx-auto`) encadre header, main et footer.

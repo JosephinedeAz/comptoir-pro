@@ -8,6 +8,7 @@ import { StockProvider } from "@/lib/stock";
 import { CommandesProvider } from "@/lib/commandes";
 import NavbarConnectee from "@/components/navigation/NavbarConnectee";
 import Footer from "@/components/navigation/Footer";
+import Conteneur from "@/components/Conteneur";
 import FabContactConnecte from "@/components/contact/FabContactConnecte";
 import ModaleConnexion from "@/components/compte/ModaleConnexion";
 
@@ -35,12 +36,12 @@ export default function RootLayout({
           <PanierProvider>
           <CommandesProvider>
           <ModaleConnexionProvider>
-            <header className="mt-[52px] flex justify-center">
-              <NavbarConnectee />
+            <header className="mt-[52px]">
+              <Conteneur><NavbarConnectee /></Conteneur>
             </header>
 
-            <main className="w-[1312px] mx-auto flex flex-col gap-8">
-              {children}
+            <main>
+              <Conteneur>{children}</Conteneur>
             </main>
 
             <Footer />

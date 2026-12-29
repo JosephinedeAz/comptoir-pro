@@ -17,7 +17,7 @@ export default function TotalCommande({ contexte, sousTotal, onAction, enCours }
   }
 
   return (
-    <div className="w-[400px] bg-blanc border border-bordure rounded-carte p-6 flex flex-col gap-4">
+    <div className="w-full bg-blanc border border-bordure rounded-carte p-6 flex flex-col gap-4">
       <h2 className="text-titre-03 font-semibold text-encre">Total de la commande</h2>
 
       <div className="flex flex-col gap-3">

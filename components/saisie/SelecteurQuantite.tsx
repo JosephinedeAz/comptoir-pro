@@ -17,11 +17,14 @@ interface Props {
 
 export default function SelecteurQuantite({ valeur, max, tailleLot, prixLot, etat = 'defaut', message, onChange }: Props) {
   const [saisie, setSaisie] = useState(String(valeur));
+  const [editing, setEditing] = useState(false);
   const [erreurLocale, setErreurLocale] = useState<string | undefined>();
 
   const estDesactive = etat === 'desactive';
   const estMax = etat === 'max' || valeur >= max;
   const erreur = etat === 'erreur' ? message : erreurLocale;
+
+  const lotLabel = `${valeur} lot${valeur > 1 ? 's' : ''}`;
 
   function decrementer() {
     if (estDesactive || valeur <= 1) return;
@@ -39,11 +42,18 @@ export default function SelecteurQuantite({ valeur, max, tailleLot, prixLot, eta
     onChange(nouv);
   }
 
+  function handleFocus(e: React.FocusEvent<HTMLInputElement>) {
+    setEditing(true);
+    setSaisie(String(valeur));
+    e.target.select();
+  }
+
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     setSaisie(e.target.value);
   }
 
   function handleBlur() {
+    setEditing(false);
     const resultat = validerQuantite(saisie, max);
     if (resultat.ok) {
       setErreurLocale(undefined);
@@ -57,6 +67,8 @@ export default function SelecteurQuantite({ valeur, max, tailleLot, prixLot, eta
   const bordureEtat = erreur
     ? 'border-2 border-erreur'
     : 'border border-bordure';
+
+  const unites = (valeur * tailleLot).toLocaleString('fr-FR');
 
   return (
     <div className="flex flex-col gap-1.5">
@@ -79,8 +91,9 @@ export default function SelecteurQuantite({ valeur, max, tailleLot, prixLot, eta
         <input
           type="text"
           inputMode="numeric"
-          value={saisie}
+          value={editing ? saisie : lotLabel}
           onChange={handleChange}
+          onFocus={handleFocus}
           onBlur={handleBlur}
           disabled={estDesactive}
           className={[
@@ -112,8 +125,8 @@ export default function SelecteurQuantite({ valeur, max, tailleLot, prixLot, eta
             : estMax
             ? `${max} max`
             : prixLot
-            ? `= ${valeur * tailleLot} unités · ${(valeur * prixLot).toFixed(2).replace('.', ',')} € HT`
-            : `${valeur} lot${valeur > 1 ? 's' : ''}`}
+            ? `= ${unites} unités · ${(valeur * prixLot).toFixed(2).replace('.', ',')} € HT`
+            : `= ${unites} unités`}
         </span>
       )}
     </div>

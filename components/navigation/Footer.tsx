@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import FenetreChat from '../contact/FenetreChat';
 import { useSession } from '@/lib/session';
+import Conteneur from '@/components/Conteneur';
 
 type LienItem = { label: string; href: string } | { label: string; action: 'chat' };
 
@@ -64,8 +65,8 @@ export default function Footer() {
 
   return (
     <>
-      <footer className="w-full bg-encre px-[100px] py-14">
-        <div className="grid grid-cols-5 gap-12">
+      <footer className="w-full bg-encre py-14">
+        <Conteneur><div className="grid grid-cols-5 gap-12">
           {colonnes.map((col, i) => (
             <div key={i} className="flex flex-col gap-3">
               {col.logo && (
@@ -102,7 +103,7 @@ export default function Footer() {
               })}
             </div>
           ))}
-        </div>
+        </div></Conteneur>
       </footer>
 
       {chatOuvert && (

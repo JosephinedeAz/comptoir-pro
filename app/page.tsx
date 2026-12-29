@@ -66,8 +66,8 @@ export default function PageAccueil() {
       <RedirectionEspace />
       {/* Hero */}
       <section className="bg-creme-100 border border-bordure rounded-bloc p-6">
-        <div className="flex gap-4" style={{ height: 668 }}>
-          <div className="grid grid-cols-2 gap-4" style={{ width: 764 }}>
+        <div className="grid grid-cols-12 gap-6" style={{ height: 668 }}>
+          <div className="col-span-7 min-w-0 grid grid-cols-2 gap-4">
             {secteurs.map((s) => (
               <CarteSecteur
                 key={s.titre}
@@ -79,7 +79,7 @@ export default function PageAccueil() {
             ))}
           </div>
 
-          <div className="flex flex-col justify-between flex-1 bg-vert-500 rounded-carte p-10">
+          <div className="col-span-5 min-w-0 flex flex-col justify-between bg-vert-500 rounded-carte p-10">
             <div className="flex flex-col gap-5">
               <span className="text-label font-medium text-vert-100">
                 Distributeur CHR indépendant depuis 25 ans

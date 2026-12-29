@@ -175,9 +175,9 @@ export default function CatalogueFiltrable({ initialDejaCommandes = false }: Pro
       </div>
 
       {/* Contenu */}
-      <div className="flex gap-8 items-start">
+      <div className="grid grid-cols-12 gap-6 items-start">
         {/* Panneau filtres */}
-        <aside className="w-[280px] shrink-0 flex flex-col gap-5">
+        <aside className="col-span-3 min-w-0 flex flex-col gap-5">
           {/* Raccourcis */}
           <div className="flex flex-col gap-3">
             {connecte && (
@@ -230,7 +230,7 @@ export default function CatalogueFiltrable({ initialDejaCommandes = false }: Pro
         </aside>
 
         {/* Grille */}
-        <div className="flex-1 flex flex-col gap-5">
+        <div className="col-span-9 min-w-0 flex flex-col gap-5">
           {/* Chips + tri */}
           <div className="flex items-center gap-3 flex-wrap">
             <span className="text-label text-encre-secondaire shrink-0">Filtres actifs :</span>
@@ -260,7 +260,7 @@ export default function CatalogueFiltrable({ initialDejaCommandes = false }: Pro
               Aucun produit ne correspond à ces filtres.
             </p>
           ) : (
-            <div className="grid grid-cols-3 gap-4 [&>div]:w-full">
+            <div className="grid grid-cols-3 gap-4">
               {produitsFiltres.map(p => (
                 <CarteProduit
                   key={p.id}

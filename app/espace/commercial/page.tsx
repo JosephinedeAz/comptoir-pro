@@ -19,10 +19,10 @@ function Contenu() {
 
   return (
     <>
-      <div className="mt-8 mb-[88px] flex gap-6 items-start">
-        <MenuEspaceClient actif="mon-commercial" />
+      <div className="mt-8 mb-[88px] grid grid-cols-12 gap-6 items-start">
+        <div className="col-span-3 min-w-0"><MenuEspaceClient actif="mon-commercial" /></div>
 
-        <div className="flex flex-col gap-6 w-[1028px]">
+        <div className="col-span-9 min-w-0 flex flex-col gap-6">
           <h1 className="text-titre-01 font-semibold text-encre">Mon commercial</h1>
 
           {/* Carte contact */}

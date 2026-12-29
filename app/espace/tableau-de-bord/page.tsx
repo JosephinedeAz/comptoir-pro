@@ -36,7 +36,7 @@ function Contenu() {
   const commandeEnCours = commandes.length > 0 ? commandes[commandes.length - 1] : null;
 
   return (
-    <div className="w-[1028px] flex flex-col gap-6">
+    <div className="col-span-9 min-w-0 flex flex-col gap-6">
       {/* Bienvenue */}
       <div className="flex flex-col gap-1.5">
         <h1 className="text-titre-01 font-semibold text-encre">Bonjour {client?.prenom}</h1>
@@ -120,8 +120,8 @@ function Contenu() {
 export default function PageTableauDeBord() {
   return (
     <GardeConnexion>
-      <div className="mt-8 mb-[88px] flex gap-6 items-start">
-        <MenuEspaceClient actif="tableau-de-bord" />
+      <div className="mt-8 mb-[88px] grid grid-cols-12 gap-6 items-start">
+        <div className="col-span-3 min-w-0"><MenuEspaceClient actif="tableau-de-bord" /></div>
         <Contenu />
       </div>
     </GardeConnexion>

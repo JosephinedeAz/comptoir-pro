@@ -104,7 +104,7 @@ export default function Navbar({ profil, nbArticles = 0, etablissement = 'Le Bis
       ];
 
   return (
-    <div ref={ref} className="w-[1312px] mx-auto">
+    <div ref={ref} className="w-full">
       <nav
         className={[
           'bg-creme-100 rounded-bloc px-6 transition-all duration-200',

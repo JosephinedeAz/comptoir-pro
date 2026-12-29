@@ -38,10 +38,10 @@ export default async function PageProduit({ params }: Props) {
         { libelle: produit.nom },
       ]} />
 
-      <div className="bg-creme-100 rounded-bloc p-10 flex gap-12 items-start">
-        {/* Galerie — 560px */}
-        <div className="flex flex-col gap-3 shrink-0">
-          <div className="w-[560px] h-[480px] rounded-carte overflow-hidden bg-creme-200 flex items-center justify-center">
+      <div className="bg-creme-100 rounded-bloc p-10 grid grid-cols-12 gap-6 items-start">
+        {/* Galerie */}
+        <div className="col-span-6 min-w-0 flex flex-col gap-3">
+          <div className="w-full h-[480px] rounded-carte overflow-hidden bg-creme-200 flex items-center justify-center">
             {photoSrc ? (
               <Image
                 src={photoSrc}
@@ -62,8 +62,8 @@ export default async function PageProduit({ params }: Props) {
           </div>
         </div>
 
-        {/* Informations — flex-1 */}
-        <div className="flex flex-col gap-5 flex-1 min-w-0">
+        {/* Informations */}
+        <div className="col-span-6 min-w-0 flex flex-col gap-5">
           {/* Identification */}
           <div className="flex flex-col gap-2">
             <h1 className="text-titre-01 font-semibold text-encre">{produit.nom}</h1>

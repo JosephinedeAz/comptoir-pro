@@ -79,9 +79,9 @@ export default function PageRecapitulatif() {
 
       {erreur && <Message type="erreur">{erreur}</Message>}
 
-      <div className="flex gap-6 items-start">
+      <div className="grid grid-cols-12 gap-6 items-start">
         {/* Lignes */}
-        <div className="flex-1 bg-creme-100 rounded-bloc px-6 pt-4 pb-8 flex flex-col">
+        <div className="col-span-8 min-w-0 bg-creme-100 rounded-bloc px-6 pt-4 pb-8 flex flex-col">
           <div className="border-b border-bordure py-4 flex flex-col gap-1">
             <span className="text-label font-medium text-encre">Livraison</span>
             <span className="text-corps text-encre-secondaire">
@@ -99,12 +99,14 @@ export default function PageRecapitulatif() {
         </div>
 
         {/* Total */}
-        <TotalCommande
-          contexte="recapitulatif"
-          sousTotal={sousTotal}
-          onAction={handleConfirmer}
-          enCours={enCours}
-        />
+        <div className="col-span-4 min-w-0">
+          <TotalCommande
+            contexte="recapitulatif"
+            sousTotal={sousTotal}
+            onAction={handleConfirmer}
+            enCours={enCours}
+          />
+        </div>
       </div>
     </div>
   );

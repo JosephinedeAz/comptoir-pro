@@ -61,15 +61,15 @@ export default function SectionEspace() {
   }
 
   return (
-    <div className="flex gap-6 items-start">
+    <div className="grid grid-cols-12 gap-6 items-stretch">
       {/* Bloc gauche — Mon catalogue */}
-      <div className="w-[768px] shrink-0 bg-creme-100 rounded-bloc p-10 flex flex-col gap-6">
+      <div className="col-span-7 min-w-0 bg-creme-100 rounded-bloc p-10 flex flex-col gap-6 justify-between">
         <div className="flex flex-col gap-1.5">
           <h2 className="text-titre-03 font-semibold text-encre">Mon catalogue</h2>
           <p className="text-corps text-encre-secondaire">Vos produits habituels et vos prix négociés, réunis au même endroit.</p>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 [&>div]:w-full">
+        <div className="grid grid-cols-2 gap-4">
           {produitsCatalogue.map(p => (
             <CarteProduit
               key={p.id}
@@ -96,7 +96,7 @@ export default function SectionEspace() {
       </div>
 
       {/* Bloc droit — Commander à nouveau + emplacement futur */}
-      <div className="flex-1 flex flex-col gap-6">
+      <div className="col-span-5 min-w-0 flex flex-col gap-6">
       <div className="bg-vert-100 rounded-bloc p-10 flex flex-col gap-5">
         <div className="flex flex-col gap-1">
           <h2 className="text-titre-03 font-semibold text-vert-700">Commander à nouveau</h2>

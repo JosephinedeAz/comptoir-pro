@@ -46,10 +46,10 @@ function Contenu({ id }: { id: string }) {
   const statut = commande.statut ?? 'confirmee';
 
   return (
-    <div className="mt-8 mb-[88px] flex gap-6 items-start">
-      <MenuEspaceClient actif="mes-commandes" />
+    <div className="mt-8 mb-[88px] grid grid-cols-12 gap-6 items-start">
+      <div className="col-span-3 min-w-0"><MenuEspaceClient actif="mes-commandes" /></div>
 
-      <div className="flex flex-col gap-6 w-[1028px]">
+      <div className="col-span-9 min-w-0 flex flex-col gap-6">
         {/* Fil d'Ariane */}
         <p className="text-petit text-encre-secondaire">
           <span className="cursor-pointer hover:underline" onClick={() => router.push('/espace/commandes')}>

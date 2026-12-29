@@ -35,10 +35,10 @@ export default function CarteProduit({ etat, produit, connecte = false, onAjoute
   }
 
   return (
-    <div className="w-[296px] bg-blanc border border-bordure rounded-carte p-4 flex flex-col gap-3 relative">
+    <div className="w-full bg-blanc border border-bordure rounded-carte p-4 flex flex-col gap-3 relative">
       {/* Photo */}
       <div
-        className="h-[180px] rounded-controle bg-creme-200"
+        className="flex-1 min-h-[180px] max-h-[360px] rounded-controle bg-creme-200"
         style={produit.imageUrl ? { backgroundImage: `url(${produit.imageUrl})`, backgroundSize: 'cover' } : {}}
         aria-hidden="true"
       />
@@ -56,7 +56,7 @@ export default function CarteProduit({ etat, produit, connecte = false, onAjoute
 
       {/* Prix */}
       <div className="flex flex-col gap-0.5">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
           <span className="text-prix text-encre">{fmt2(produit.prixLot)} € HT / lot</span>
           {connecte && (
             <span className="text-petit text-vert-700 bg-vert-100 rounded-plein px-2 py-0.5">

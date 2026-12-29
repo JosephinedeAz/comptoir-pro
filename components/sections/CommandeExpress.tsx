@@ -107,16 +107,16 @@ export default function CommandeExpress() {
   const nbValides = lignes.filter(l => l.erreur === null && l.produitId !== null).length;
 
   return (
-    <div id="commande-express" className="bg-creme-100 rounded-bloc p-10 flex flex-col gap-6">
+    <div id="commande-express" className="bg-creme-200 border border-bordure rounded-bloc p-8 flex flex-col gap-5 w-full">
       <div className="flex flex-col gap-1.5">
-        <h2 className="text-titre-03 font-semibold text-encre">Commande express</h2>
+        <h2 className="text-[18px] font-semibold text-encre">Commande express</h2>
         <p className="text-corps text-encre-secondaire">
           Collez vos références et quantités, ou importez un fichier.
         </p>
       </div>
 
       {etape === 'saisie' && (
-        <div className="flex flex-col gap-4">
+        <>
           <div className="flex flex-col gap-2">
             <label className="text-label font-medium text-encre">
               Une ligne par produit : référence, quantité en lots
@@ -125,18 +125,18 @@ export default function CommandeExpress() {
               value={texte}
               onChange={e => setTexte(e.target.value)}
               placeholder={"CP-0142 2\nCP-0871 10"}
-              style={{ height: 120 }}
+              style={{ height: 160 }}
               className="w-full resize-none rounded-controle border border-bordure bg-blanc px-3 py-2.5 text-corps text-encre placeholder:text-encre-secondaire focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vert-500"
             />
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center justify-between border-t border-bordure pt-5">
             <Bouton variante="02" onClick={handleImporter} disabled={!texte.trim()}>
               Importer la liste
             </Bouton>
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
-              className="text-label font-medium text-vert-700 underline hover:opacity-80 transition-opacity duration-200"
+              className="text-nav text-encre hover:underline transition-colors duration-200"
             >
               ou importer un fichier .csv
             </button>
@@ -148,17 +148,17 @@ export default function CommandeExpress() {
               onChange={handleFichier}
             />
           </div>
-        </div>
+        </>
       )}
 
       {etape === 'liste' && (
-        <div className="flex flex-col gap-4">
+        <>
           {succes && (
             <Message type="succes">Lignes ajoutées au panier.</Message>
           )}
 
           {lignes.length > 0 && (
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-2">
               {lignes.map(l => {
                 const produit = l.produitId ? produits.find(p => p.id === l.produitId) : null;
                 const auPanier = l.produitId
@@ -205,19 +205,15 @@ export default function CommandeExpress() {
             </div>
           )}
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center justify-between border-t border-bordure pt-5">
             <Bouton variante="02" onClick={handleAjouter} disabled={nbValides === 0}>
               Ajouter les lignes valides au panier ({nbValides})
             </Bouton>
-            <button
-              type="button"
-              onClick={() => { setEtape('saisie'); setSucces(false); }}
-              className="text-label font-medium text-vert-700 underline hover:opacity-80 transition-opacity duration-200"
-            >
+            <Bouton variante="03" onClick={() => { setEtape('saisie'); setSucces(false); }}>
               Modifier la liste
-            </button>
+            </Bouton>
           </div>
-        </div>
+        </>
       )}
     </div>
   );

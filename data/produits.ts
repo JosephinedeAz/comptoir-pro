@@ -13,6 +13,8 @@ export interface Produit {
   caracteristiques?: string;
   dejaCommande: boolean;
   essentiel: boolean;
+  consommable: boolean;
+  rythmeAchat?: string;
 }
 
 export const produits: Produit[] = [
@@ -31,6 +33,7 @@ export const produits: Produit[] = [
     caracteristiques: 'Contenance 25 cl · Hauteur 19 cm · Verre trempé · Passe au lave-vaisselle professionnel',
     dejaCommande: true,
     essentiel: true,
+    consommable: false,
   },
   {
     id: 'serviette-ouate',
@@ -44,6 +47,8 @@ export const produits: Produit[] = [
     image: '/images/articles/pdt=serviette-papier.png',
     dejaCommande: true,
     essentiel: true,
+    consommable: true,
+    rythmeAchat: 'toutes les 2 semaines',
   },
   {
     id: 'gobelet-bistrot',
@@ -57,6 +62,8 @@ export const produits: Produit[] = [
     image: '/images/articles/pdt=verre-bistrot.png',
     dejaCommande: true,
     essentiel: true,
+    consommable: false,
+    rythmeAchat: 'tous les mois',
   },
   {
     id: 'film-etirable',
@@ -70,6 +77,8 @@ export const produits: Produit[] = [
     image: '/images/articles/pdt=rouleau-film.png',
     dejaCommande: true,
     essentiel: true,
+    consommable: true,
+    rythmeAchat: 'toutes les 2 semaines',
   },
   {
     id: 'carafe-bistrot',
@@ -83,6 +92,7 @@ export const produits: Produit[] = [
     image: '/images/articles/pdt=carafe.png',
     dejaCommande: false,
     essentiel: true,
+    consommable: false,
   },
   {
     id: 'assiette-plate-bistro',
@@ -96,6 +106,7 @@ export const produits: Produit[] = [
     image: undefined,
     dejaCommande: false,
     essentiel: true,
+    consommable: false,
   },
   {
     id: 'bac-gastro-inox',
@@ -109,6 +120,7 @@ export const produits: Produit[] = [
     image: '/images/articles/pdt=bac-inox.png',
     dejaCommande: false,
     essentiel: false,
+    consommable: false,
   },
   {
     id: 'gant-nitrile-noir-m',
@@ -122,6 +134,7 @@ export const produits: Produit[] = [
     image: '/images/articles/pdt=gants.png',
     dejaCommande: false,
     essentiel: true,
+    consommable: true,
   },
   {
     id: 'flute-elegance',
@@ -135,6 +148,7 @@ export const produits: Produit[] = [
     image: '/images/articles/pdt=flute.png',
     dejaCommande: false,
     essentiel: false,
+    consommable: false,
   },
   {
     id: 'verre-tumbler',
@@ -148,6 +162,7 @@ export const produits: Produit[] = [
     image: '/images/articles/pdt=verre-tumbler.png',
     dejaCommande: false,
     essentiel: false,
+    consommable: false,
   },
   {
     id: 'pichet-verre',
@@ -161,6 +176,7 @@ export const produits: Produit[] = [
     image: '/images/articles/pdt=pichet.png',
     dejaCommande: false,
     essentiel: false,
+    consommable: false,
   },
 ];
 

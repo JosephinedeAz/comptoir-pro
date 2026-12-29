@@ -114,5 +114,5 @@ body {
   line-height: var(--text-corps--line-height);
   font-weight: var(--text-corps--font-weight);
   color: var(--color-encre);
-  background-color: var(--color-creme-100);
+  background-color: var(--color-bordure);
 }

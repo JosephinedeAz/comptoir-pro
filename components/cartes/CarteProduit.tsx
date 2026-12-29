@@ -15,6 +15,7 @@ export interface DonneesProduit {
   prixUnitaire: number;
   stock: number;
   imageUrl?: string;
+  rythmeAchat?: string;
 }
 
 interface Props {
@@ -67,13 +68,18 @@ export default function CarteProduit({ etat, produit, connecte = false, onAjoute
       </div>
 
       {/* Stock */}
-      <span className="text-petit">
-        {etat === 'rupture' || stockActuel === 0 ? (
-          <span className="text-erreur">● Rupture de stock · réassort sous 10 jours</span>
-        ) : (
-          <span className="text-succes">● En stock · {stockActuel} lots</span>
+      <div className="flex flex-col gap-1">
+        <span className="text-petit">
+          {etat === 'rupture' || stockActuel === 0 ? (
+            <span className="text-erreur">● Rupture de stock · réassort sous 10 jours</span>
+          ) : (
+            <span className="text-succes">● En stock · {stockActuel} lots</span>
+          )}
+        </span>
+        {produit.rythmeAchat && (
+          <span className="text-petit text-encre-secondaire">Vous en commandez {produit.rythmeAchat}</span>
         )}
-      </span>
+      </div>
 
       {/* Ajout — au-dessus du lien */}
       <div className="relative z-10 flex flex-col gap-[10px]">

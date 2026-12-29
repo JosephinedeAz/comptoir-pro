@@ -1,7 +1,9 @@
 'use client';
 
 import { useState, useMemo } from 'react';
+import Link from 'next/link';
 import { produits, getPrixUnitaire } from '@/data/produits';
+import { secteurs } from '@/data/secteurs';
 import { useSession } from '@/lib/session';
 import { usePanier } from '@/lib/panier';
 import { useStock } from '@/lib/stock';
@@ -34,9 +36,7 @@ function Checkbox({ checked, onChange, label }: { checked: boolean; onChange: ()
       <div
         className={[
           'w-4 h-4 rounded shrink-0 border flex items-center justify-center transition-colors duration-150',
-          checked
-            ? 'bg-vert-500 border-vert-500'
-            : 'bg-blanc border-bordure group-hover:border-vert-500',
+          checked ? 'bg-vert-500 border-vert-500' : 'bg-blanc border-bordure group-hover:border-vert-500',
         ].join(' ')}
         aria-hidden="true"
       >
@@ -57,17 +57,60 @@ function GroupeFiltres({ titre, children }: { titre: string; children: React.Rea
   );
 }
 
+function GroupeAccordeon({ titre, children }: { titre: string; children: React.ReactNode }) {
+  const [ouvert, setOuvert] = useState(true);
+  return (
+    <div className="flex flex-col gap-3">
+      <button
+        type="button"
+        onClick={() => setOuvert(v => !v)}
+        className="flex items-center justify-between text-label font-semibold text-encre-secondaire w-full text-left"
+      >
+        <span>{titre}</span>
+        <span className="text-encre-secondaire text-[10px]">{ouvert ? '▴' : '▾'}</span>
+      </button>
+      {ouvert && children}
+    </div>
+  );
+}
+
 export default function CatalogueFiltrable({ initialDejaCommandes = false }: Props) {
   const { connecte } = useSession();
   const { ajouter } = usePanier();
   const { stockDe } = useStock();
 
+  // Raccourcis
   const [dejaCommandes, setDejaCommandes] = useState(initialDejaCommandes);
+  const [aReapprovisionner, setAReapprovisionner] = useState(false);
+  const [aDecouvrir, setADecouvrir] = useState(false);
+  const [consommables, setConsommables] = useState(false);
+  const [stockLimite, setStockLimite] = useState(false);
+
+  // Filtres
   const [categories, setCategories] = useState<Set<string>>(new Set());
   const [conditionnements, setConditionnements] = useState<Set<string>>(new Set());
   const [enStock, setEnStock] = useState(false);
+
   const [tri, setTri] = useState<TriOption>('plus-commandes');
   const [ajoutesIds, setAjoutesIds] = useState<Set<string>>(new Set());
+
+  function handleDejaCommandes() {
+    const prochain = !dejaCommandes;
+    setDejaCommandes(prochain);
+    if (prochain) setADecouvrir(false);
+  }
+
+  function handleAReapprovisionner() {
+    const prochain = !aReapprovisionner;
+    setAReapprovisionner(prochain);
+    if (prochain) setADecouvrir(false);
+  }
+
+  function handleADecouvrir() {
+    const prochain = !aDecouvrir;
+    setADecouvrir(prochain);
+    if (prochain) { setDejaCommandes(false); setAReapprovisionner(false); }
+  }
 
   function toggleCategorie(id: string) {
     setCategories(prev => { const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n; });
@@ -80,6 +123,10 @@ export default function CatalogueFiltrable({ initialDejaCommandes = false }: Pro
   const produitsFiltres = useMemo(() => {
     let r = [...produits];
     if (dejaCommandes) r = r.filter(p => p.dejaCommande);
+    if (aReapprovisionner) r = r.filter(p => !!p.rythmeAchat);
+    if (aDecouvrir) r = r.filter(p => !p.dejaCommande);
+    if (consommables) r = r.filter(p => p.consommable);
+    if (stockLimite) r = r.filter(p => { const s = stockDe(p.id); return s >= 1 && s <= 10; });
     if (categories.size > 0) r = r.filter(p => categories.has(p.categorie));
     if (conditionnements.size > 0)
       r = r.filter(p => CONDITIONNEMENTS.filter(c => conditionnements.has(c.id)).some(c => c.test(p.tailleLot)));
@@ -88,7 +135,7 @@ export default function CatalogueFiltrable({ initialDejaCommandes = false }: Pro
     else if (tri === 'prix-asc') r.sort((a, b) => a.prixLot - b.prixLot);
     else r.sort((a, b) => b.prixLot - a.prixLot);
     return r;
-  }, [dejaCommandes, categories, conditionnements, enStock, tri, stockDe]);
+  }, [dejaCommandes, aReapprovisionner, aDecouvrir, consommables, stockLimite, categories, conditionnements, enStock, tri, stockDe]);
 
   function handleAjouter(id: string, quantite: number) {
     ajouter(id, quantite);
@@ -97,6 +144,10 @@ export default function CatalogueFiltrable({ initialDejaCommandes = false }: Pro
 
   const chipsActifs: { libelle: string; retirer: () => void }[] = [];
   if (dejaCommandes && connecte) chipsActifs.push({ libelle: 'Déjà commandés', retirer: () => setDejaCommandes(false) });
+  if (aReapprovisionner && connecte) chipsActifs.push({ libelle: 'À réapprovisionner', retirer: () => setAReapprovisionner(false) });
+  if (aDecouvrir && connecte) chipsActifs.push({ libelle: 'À découvrir', retirer: () => setADecouvrir(false) });
+  if (consommables) chipsActifs.push({ libelle: 'Consommables', retirer: () => setConsommables(false) });
+  if (stockLimite) chipsActifs.push({ libelle: 'Stock limité', retirer: () => setStockLimite(false) });
   categories.forEach(id => {
     const cat = CATEGORIES.find(c => c.id === id)!;
     chipsActifs.push({ libelle: cat.label, retirer: () => toggleCategorie(id) });
@@ -127,16 +178,35 @@ export default function CatalogueFiltrable({ initialDejaCommandes = false }: Pro
       <div className="flex gap-8 items-start">
         {/* Panneau filtres */}
         <aside className="w-[280px] shrink-0 flex flex-col gap-5">
-          {connecte && (
-            <>
-              <Checkbox
-                label="Déjà commandés"
-                checked={dejaCommandes}
-                onChange={() => setDejaCommandes(v => !v)}
-              />
-              <div className="border-t border-bordure" />
-            </>
-          )}
+          {/* Raccourcis */}
+          <div className="flex flex-col gap-3">
+            {connecte && (
+              <>
+                <Checkbox label="Déjà commandés" checked={dejaCommandes} onChange={handleDejaCommandes} />
+                <Checkbox label="À réapprovisionner" checked={aReapprovisionner} onChange={handleAReapprovisionner} />
+                <Checkbox label="À découvrir" checked={aDecouvrir} onChange={handleADecouvrir} />
+              </>
+            )}
+            <Checkbox label="Consommables" checked={consommables} onChange={() => setConsommables(v => !v)} />
+            <Checkbox label="Stock limité" checked={stockLimite} onChange={() => setStockLimite(v => !v)} />
+          </div>
+
+          <div className="border-t border-bordure" />
+
+          {/* Secteurs */}
+          <GroupeAccordeon titre="Secteurs">
+            {secteurs.map(s => (
+              <Link
+                key={s.id}
+                href={`/catalogue/${s.id}`}
+                className="text-corps text-encre hover:text-vert-500 hover:underline transition-colors duration-200"
+              >
+                {s.label}
+              </Link>
+            ))}
+          </GroupeAccordeon>
+
+          <div className="border-t border-bordure" />
 
           <GroupeFiltres titre="Catégorie">
             {CATEGORIES.map(c => (
@@ -204,6 +274,7 @@ export default function CatalogueFiltrable({ initialDejaCommandes = false }: Pro
                     prixUnitaire: getPrixUnitaire(p),
                     stock: p.stock,
                     imageUrl: p.image,
+                    rythmeAchat: aReapprovisionner ? p.rythmeAchat : undefined,
                   }}
                   connecte
                   onAjouter={handleAjouter}
